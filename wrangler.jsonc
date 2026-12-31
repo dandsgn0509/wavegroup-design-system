@@ -1,0 +1,7 @@
+{
+  // Đưa trang tài liệu (thư mục dist sau npm run build) lên Cloudflare Workers.
+  // "name" phải trùng tên dự án trên Cloudflare.
+  "name": "wavegroup-design-system",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
