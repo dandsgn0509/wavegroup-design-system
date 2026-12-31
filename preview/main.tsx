@@ -6,6 +6,7 @@ import { Button, IconButton, Modal, plainText, SearchInput, Table, WgProvider, t
 import '../src/styles.css';
 import './preview.css';
 import { Code } from './code';
+import { Logo } from './logo';
 import { GROUPS, PAGES, type Align, type Page, type Prop } from './pages';
 import { go, Link, Router, useRoute } from './router';
 import { Spec } from './spec';
@@ -171,7 +172,7 @@ function Docs() {
     <WgProvider mode={mode}>
       <header>
         <IconButton className="only-narrow" appearance="ghost" intent="neutral" aria-label="Mở danh mục" icon={<Menu {...I} />} onClick={() => setMenu(true)} />
-        <Link to="gioi-thieu" className="brand">Design System Wavegroup</Link>
+        <Link to="gioi-thieu" className="brand"><Logo /></Link>
         <div className="tabs">
           {GROUPS.map((g) => <Link key={g.title} to={g.pages[0].slug} aria-current={g.title === group ? 'true' : undefined}>{g.title}</Link>)}
         </div>
