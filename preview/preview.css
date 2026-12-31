@@ -41,3 +41,4 @@ code { font: var(--wg-font-code-small); color: var(--wg-text-neutral-subtle); }
   .row { flex-wrap: wrap; }
   .type { flex-direction: column; gap: 4px; }
 }
+.form { display: grid; gap: 16px; }

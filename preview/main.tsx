@@ -2,8 +2,9 @@ import { useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Download, Moon, MoreVertical, Music, Pencil, Plus, Sun, Trash2 } from 'lucide-react';
 import {
-  AddTag, Button, IconButton, Input, PasswordInput, SearchInput, Tag, TAG_COLORS, TextArea, WgProvider,
-  colors, palette, scale, typography, type ButtonAppearance, type ButtonIntent, type ButtonSize, type WgMode,
+  AddTag, Button, Checkbox, ConfirmModal, IconButton, Input, Modal, MultiSelect, Pagination, PasswordInput, SearchInput,
+  Select, Table, Tag, TAG_COLORS, TextArea, WgProvider,
+  colors, palette, scale, typography, type ButtonAppearance, type ButtonIntent, type ButtonSize, type ModalSize, type TableColumn, type TagColor, type WgMode,
 } from '../src';
 import '../src/styles.css';
 import './preview.css';
@@ -63,6 +64,67 @@ function Colors({ mode }: { mode: WgMode }) {
   );
 }
 
+const GENRES = ['Eurodance', 'Deep House', 'Old Radio Swing', 'Cozy Night Radio', 'Neon Disco Club', 'Lofi', 'Nhạc phim', 'Đàn tranh'].map((x) => ({ value: x, label: x }));
+type Channel = { id: string; name: string; genre: string; owner: string; videos: number; views: number; status: string };
+const STATUS: Record<string, TagColor> = { 'Đang hoạt động': 'green', 'Tạm dừng': 'orange', 'Đã khóa': 'red' };
+const CHANNELS: Channel[] = ['Jazz Cafe', 'Lofi Night', 'Piano Sleep', 'Rain Sounds', 'Deep Italiano', 'Christmas Memory Lane', 'Vintage Café Jazz', 'Neon Disco Club', 'Acoustic Sáng Chủ Nhật', 'Bolero Đêm Khuya', 'Synthwave Drive', 'Guitar Bên Hồ', 'Violin Mùa Thu']
+  .map((name, i) => ({ id: `KENH-${String(i + 1).padStart(3, '0')}`, name, genre: GENRES[i % 8].label, owner: ['Nguyễn Văn An', 'Trần Thị Bình', 'Lê Minh Châu'][i % 3], videos: 24 + ((i * 37) % 90), views: 1284300 - i * 87420, status: Object.keys(STATUS)[i % 5 === 3 ? 1 : i % 7 === 5 ? 2 : 0] }));
+const num = (n: number) => n.toLocaleString('vi-VN');
+const COLS: TableColumn<Channel>[] = [
+  { title: 'Mã kênh', dataIndex: 'id', width: 160 },
+  { title: 'Tên kênh', dataIndex: 'name', sorter: (a, b) => a.name.localeCompare(b.name, 'vi') },
+  { title: 'Thể loại', dataIndex: 'genre', width: 160 },
+  { title: 'Số video', dataIndex: 'videos', width: 160, kind: 'number', sorter: (a, b) => a.videos - b.videos },
+  { title: 'Lượt xem', dataIndex: 'views', width: 160, kind: 'number', render: num, sorter: (a, b) => a.views - b.views },
+  { title: 'Trạng thái', dataIndex: 'status', width: 160, render: (s: string) => <Tag color={STATUS[s]}>{s}</Tag> },
+];
+
+function TableDemo() {
+  const [rows, setRows] = useState(CHANNELS);
+  const [keys, setKeys] = useState<React.Key[]>(['KENH-002']);
+  const [target, setTarget] = useState<Channel>();
+  const [asking, setAsking] = useState(false);
+  return (
+    <>
+      <Table<Channel>
+        rowKey="id"
+        scroll={{ x: 1000 }}
+        rowSelection={{ selectedRowKeys: keys, onChange: setKeys }}
+        dataSource={rows}
+        columns={[...COLS, { kind: 'action', title: '', render: (_, r) => <IconButton size="small" appearance="ghost" intent="danger" aria-label={`Xoá ${r.name}`} icon={<Trash2 {...I} />} onClick={() => { setTarget(r); setAsking(true); }} /> }]}
+      />
+      <ConfirmModal
+        open={asking}
+        intent="danger"
+        title={`Xoá kênh ${target?.name}?`}
+        description="Kênh và lịch sử đăng tải sẽ bị xoá, không lấy lại được."
+        onClose={() => setAsking(false)}
+        onConfirm={() => { setRows(rows.filter((r) => r !== target)); setKeys(keys.filter((k) => k !== target?.id)); setAsking(false); }}
+      />
+    </>
+  );
+}
+
+function ModalDemo() {
+  const [size, setSize] = useState<ModalSize>(640);
+  const [open, setOpen] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  return (
+    <div className="row wrap">
+      {([480, 640, 800, 960, 1200, 1440] as const).map((s) => <Button key={s} appearance="outline" intent="neutral" onClick={() => { setSize(s); setOpen(true); }}>{s}</Button>)}
+      <Button appearance="soft" onClick={() => setConfirm(true)}>Modal xác nhận</Button>
+      <Modal open={open} onClose={() => setOpen(false)} onConfirm={() => setOpen(false)} size={size} title="Tạo kênh" description="Kênh mới sẽ ở trạng thái Tạm dừng" confirmText="Tạo kênh">
+        <div className="form">
+          <Field label="Tên kênh"><Input placeholder="Nhập tên kênh" /></Field>
+          <Field label="Thể loại"><Select searchable options={GENRES} placeholder="Chọn thể loại" /></Field>
+          <Field label="Mô tả"><TextArea placeholder="Nhập mô tả kênh" showCount maxLength={200} /></Field>
+        </div>
+      </Modal>
+      <ConfirmModal open={confirm} onClose={() => setConfirm(false)} onConfirm={() => setConfirm(false)} title="Đăng 12 video lên kênh?" description="Video sẽ công khai ngay sau khi xác nhận." />
+    </div>
+  );
+}
+
 function App() {
   const [mode, setMode] = useState<WgMode>('light');
   const [tags, setTags] = useState(['Lofi', 'Piano', 'Giáng sinh']);
@@ -70,7 +132,7 @@ function App() {
     <WgProvider mode={mode}>
       <header>
         <strong>Design System Wavegroup</strong>
-        <nav>{[['mau', 'Màu'], ['chu', 'Chữ'], ['khoang-cach', 'Khoảng cách'], ['button', 'Button'], ['input', 'Input'], ['tag', 'Tag']].map(([h, t]) => <a key={h} href={`#${h}`}>{t}</a>)}</nav>
+        <nav>{[['mau', 'Màu'], ['chu', 'Chữ'], ['khoang-cach', 'Khoảng cách'], ['button', 'Button'], ['input', 'Input'], ['tag', 'Tag'], ['select', 'Select'], ['table', 'Table'], ['modal', 'Modal']].map(([h, t]) => <a key={h} href={`#${h}`}>{t}</a>)}</nav>
         <Button appearance="outline" intent="neutral" icon={mode === 'light' ? <Moon {...I} /> : <Sun {...I} />} onClick={() => setMode(mode === 'light' ? 'dark' : 'light')}>
           {mode === 'light' ? 'Xem nền tối' : 'Xem nền sáng'}
         </Button>
@@ -102,7 +164,7 @@ function App() {
           </Sub>
         </Section>
 
-        <Section id="input" title="Input" note="Bấm vào ô để xem trạng thái focus. Trạng thái này chưa có trong Figma, viền xanh là đề xuất tạm.">
+        <Section id="input" title="Input" note="Bấm vào ô để xem viền khi đang nhập.">
           <div className="fields">
             <Field label="Tên kênh"><Input placeholder="Nhập tên kênh" /></Field>
             <Field label="Đã nhập"><Input defaultValue="Deep Italiano" /></Field>
@@ -130,6 +192,29 @@ function App() {
             <div className="row"><Tag size="input" closable>Christmas Memory Lane</Tag><Tag size="input">Lofi</Tag></div>
           </Sub>
         </Section>
+
+        <Section id="select" title="Select" note="Gõ không dấu vẫn tìm được, ví dụ “nhac” ra “Nhạc phim”.">
+          <div className="fields">
+            <Field label="Chọn một"><Select options={GENRES} placeholder="Chọn thể loại" /></Field>
+            <Field label="Chọn một, có tìm kiếm"><Select searchable options={GENRES} defaultValue="Deep House" /></Field>
+            <Field label="Lỗi"><Select status="error" options={GENRES} placeholder="Chọn thể loại" /></Field>
+            <Field label="Chọn nhiều"><MultiSelect searchable options={GENRES} defaultValue={['Lofi', 'Đàn tranh']} /></Field>
+            <Field label="Chọn nhiều, gộp phần thừa"><MultiSelect searchable maxTagCount="responsive" options={GENRES} defaultValue={GENRES.slice(0, 5).map((g) => g.value)} /></Field>
+            <Field label="Bị khóa"><Select disabled options={GENRES} defaultValue="Lofi" /></Field>
+          </div>
+        </Section>
+
+        <Section id="table" title="Table">
+          <Sub title="Default, dùng cho danh sách"><TableDemo /></Sub>
+          <Sub title="Dashboard, dùng trong dashboard và modal">
+            <Table<Channel> type="dashboard" rowKey="id" pagination={false} scroll={{ x: 800 }} dataSource={CHANNELS.slice(0, 5)} columns={COLS.slice(1, 5)} />
+          </Sub>
+          <Sub title="Checkbox">
+            <div className="row wrap"><Checkbox>Chưa chọn</Checkbox><Checkbox defaultChecked>Đã chọn</Checkbox><Checkbox indeterminate>Chọn một phần</Checkbox><Checkbox disabled>Bị khóa</Checkbox><Checkbox disabled checked>Đã chọn, bị khóa</Checkbox></div>
+          </Sub>
+        </Section>
+
+        <Section id="modal" title="Modal" note="Bấm một cỡ để mở."><ModalDemo /></Section>
 
         <Section id="mau" title="Màu"><Colors mode={mode} /></Section>
 
@@ -173,11 +258,29 @@ function Spec() {
             <SearchInput key={'s' + k} data-k={`search|${k}`} {...p} />,
             <PasswordInput key={'p' + k} data-k={`password|${k}`} {...p} />,
             <TextArea key={'t' + k} data-k={`textarea|${k}`} {...p} showCount maxLength={200} />,
+            <div key={'se' + k} data-k={`select|${k}`}><Select options={[{ value: 'a', label: 'Select option' }]} placeholder="Select option" defaultValue={v ? 'a' : undefined} disabled={p.disabled} status={p.status} /></div>,
+            <div key={'ms' + k} data-k={`multi|${k}`}><MultiSelect options={[{ value: 'a', label: 'Design' }, { value: 'b', label: 'Product' }]} placeholder="Select options" defaultValue={v ? ['a', 'b'] : []} disabled={p.disabled} status={p.status} /></div>,
           ];
         }))}
       </div>
+      <div style={{ width: 1200 }}>
+        {(['default', 'dashboard'] as const).map((t) => (
+          <div key={t} data-k={`table|${t}`}>
+            <Table<Channel> type={t} rowKey="id" rowSelection={t === 'default' ? { defaultSelectedRowKeys: ['KENH-002'] } : undefined} dataSource={CHANNELS} columns={[...COLS, { kind: 'action', title: '', render: () => <MoreVertical {...I} /> }]} pagination={t === 'default' ? {} : false} />
+          </div>
+        ))}
+        {[1, 2, 3].map((n) => <div key={n} data-k={`page|${n}`}><Pagination current={n} pageSize={10} total={30} selectedCount={0} onChange={() => {}} /></div>)}
+        <Checkbox>x</Checkbox>
+      </div>
+      <SpecModal />
     </WgProvider>
   );
+}
+function SpecModal() {
+  const q = new URLSearchParams(location.search).get('modal');
+  if (!q) return null;
+  const p = { open: true, onClose: () => {}, title: 'Tiêu đề', description: 'Mô tả ngắn' };
+  return q === 'default' || q === 'danger' ? <ConfirmModal {...p} intent={q} /> : <Modal {...p} size={Number(q) as ModalSize}><div style={{ height: 100 }} /></Modal>;
 }
 
 createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('spec') ? <Spec /> : <App />);

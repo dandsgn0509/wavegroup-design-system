@@ -1,0 +1,35 @@
+.wg-select:not(#_) { width: 100%; height: auto; font: var(--wg-font-body-medium); }
+.wg-select:not(#_) .ant-select-selector { min-height: 32px; padding: 0 7px; border: 1px solid var(--wg-border-base-default); border-radius: var(--wg-radius-large); background: var(--wg-surface-base-default); box-shadow: none; font: inherit; color: var(--wg-text-neutral-primary); }
+.wg-select.ant-select-single:not(#_) .ant-select-selector { height: 32px; }
+.wg-select:not(#_):hover .ant-select-selector { border-color: var(--wg-border-brand-hover); }
+.wg-select:not(#_):is(.ant-select-focused, .ant-select-open) .ant-select-selector { border-color: var(--wg-border-brand-default); }
+.wg-select.ant-select-status-error:not(#_) .ant-select-selector { border-color: var(--wg-border-danger-default); }
+.wg-select.ant-select-disabled:not(#_) .ant-select-selector { color: var(--wg-text-neutral-disabled); background: var(--wg-surface-base-disabled); border-color: var(--wg-border-base-disabled); }
+.wg-select:not(#_) :is(.ant-select-selection-item, .ant-select-selection-placeholder) { padding-inline-end: 20px; line-height: 30px; font-weight: 400; }
+.wg-select:not(#_) .ant-select-selection-placeholder { color: var(--wg-text-neutral-placeholder); }
+.wg-select.ant-select-disabled:not(#_) .ant-select-selection-placeholder { color: var(--wg-text-neutral-disabled); }
+.wg-select:not(#_) .ant-select-arrow { inset-inline-end: 8px; top: 16px; width: 16px; height: 16px; margin-top: -8px; font-size: 16px; color: var(--wg-text-neutral-secondary); }
+.wg-select.ant-select-disabled:not(#_) .ant-select-arrow { color: var(--wg-text-neutral-disabled); }
+
+.wg-select--multi:not(#_) .ant-select-selector { padding: 3px 27px 3px 7px; }
+.wg-select--multi:not(#_) .ant-select-selection-overflow { gap: 4px; padding: 0; margin: 0; }
+.wg-select--multi:not(#_) .ant-select-selection-overflow-item { align-self: center; margin-block: 0; }
+.wg-select--multi:not(#_) .ant-select-selection-overflow-item > span { display: inline-flex; }
+.wg-select--multi:not(#_) .ant-select-selection-overflow-item-suffix { height: 24px; margin: 0; }
+.wg-select--multi:not(#_) .ant-select-selection-overflow-item-suffix:not(:first-child):not(#_) { width: 0; margin-inline-start: -4px; }
+.wg-select--multi:not(#_) .ant-select-selection-search { margin: 0; height: 24px; }
+.wg-select--multi:not(#_) .ant-select-selection-placeholder { inset-inline: 0; padding: 0; line-height: 24px; }
+.wg-select--multi:not(#_) .ant-select-selection-wrap::after { margin: 0; line-height: 24px; }
+.wg-select--multi:not(#_) .ant-select-selector::after { margin: 0; line-height: 24px; }
+
+/* Danh sách mở ra: Dropdown Menu, Type=Search */
+.wg-select-popup:not(#_) { padding: 3px 3px 1px; border: 1px solid var(--wg-border-base-default); border-radius: var(--wg-radius-medium); background: var(--wg-surface-base-elevated); box-shadow: var(--wg-shadow-md); }
+.wg-select-popup:not(#_) > * > .wg-input { margin-bottom: 2px; }
+/* 32px cho mỗi dòng, 2px trong suốt ở dưới làm khoảng cách mà danh sách ảo vẫn đo đúng */
+.wg-select-popup:not(#_) .ant-select-item { min-height: 34px; padding: 6px 8px; border-bottom: 2px solid transparent; border-radius: 0; background-clip: padding-box; font: var(--wg-font-body-medium); color: var(--wg-text-neutral-primary); }
+.wg-select-popup:not(#_) .ant-select-item-option-active:not(.ant-select-item-option-disabled) { background-color: var(--wg-surface-base-hover); }
+.wg-select-popup:not(#_) .ant-select-item-option-selected:not(.ant-select-item-option-disabled) { background-color: var(--wg-surface-base-subtle); font-weight: 400; }
+.wg-select-popup:not(#_) .ant-select-item-option-selected.ant-select-item-option-active { background-color: var(--wg-surface-base-hover); }
+.wg-select-popup:not(#_) .ant-select-item-option-disabled { color: var(--wg-text-neutral-disabled); }
+.wg-select-popup:not(#_) .ant-select-item-option-state { display: inline-flex; align-items: center; color: var(--wg-text-neutral-primary); }
+.wg-select-popup__empty { display: block; padding: 6px 4px; font: var(--wg-font-body-medium); color: var(--wg-text-neutral-secondary); }

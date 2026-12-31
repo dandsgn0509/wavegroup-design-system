@@ -1,0 +1,10 @@
+/* Áp cho Checkbox và ô chọn dòng bên trong Table */
+.wg-checkbox:not(#_) { font: var(--wg-font-body-medium); color: var(--wg-text-neutral-primary); }
+:is(.wg-checkbox, .wg-table) .ant-checkbox-inner:not(#_) { width: 16px; height: 16px; border: 1px solid var(--wg-border-base-default); border-radius: var(--wg-radius-extra-small); background: var(--wg-surface-base-default); }
+:is(.wg-checkbox, .wg-table) :is(.ant-checkbox-wrapper, .ant-checkbox):not(#_):hover .ant-checkbox-inner, .wg-checkbox:not(#_):hover .ant-checkbox-inner { border-color: var(--wg-border-brand-hover); }
+:is(.wg-checkbox, .wg-table) .ant-checkbox-checked:not(#_) .ant-checkbox-inner { background: var(--wg-surface-primary-bold-default); border-color: var(--wg-surface-primary-bold-default); }
+:is(.wg-checkbox, .wg-table) .ant-checkbox-checked:not(#_):hover .ant-checkbox-inner, .wg-checkbox:not(#_):hover .ant-checkbox-checked .ant-checkbox-inner { background: var(--wg-surface-primary-bold-hover); border-color: var(--wg-surface-primary-bold-hover); }
+:is(.wg-checkbox, .wg-table) .ant-checkbox-disabled:not(#_):not(#_) .ant-checkbox-inner { background: var(--wg-surface-base-disabled); border-color: var(--wg-border-base-disabled); }
+:is(.wg-checkbox, .wg-table) .ant-checkbox:not(#_)::after { display: none; }
+:is(.wg-checkbox, .wg-table) .ant-checkbox-indeterminate:not(#_) .ant-checkbox-inner::after { width: 8px; height: 8px; border-radius: 2px; background: var(--wg-surface-primary-bold-default); }
+:is(.wg-checkbox, .wg-table) .ant-checkbox-indeterminate.ant-checkbox-disabled:not(#_) .ant-checkbox-inner::after { background: var(--wg-text-neutral-disabled); }

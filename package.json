@@ -15,10 +15,10 @@
     "tokens": "node scripts/build-tokens.mjs",
     "dev": "vite",
     "build": "npm run tokens && tsc --noEmit && vite build",
-    "test": "npm run build && node tests/figma-spec.mjs"
+    "test": "npm run build && node tests/run.mjs"
   },
   "peerDependencies": {
-    "antd": "^5.21.0",
+    "antd": "^5.25.0",
     "react": ">=18",
     "react-dom": ">=18"
   },

@@ -1,0 +1,16 @@
+.wg-modal:not(#_) .ant-modal-content { display: flex; flex-direction: column; gap: 16px; max-height: calc(100vh - 48px); padding: 15px; border: 1px solid var(--wg-border-base-default); border-radius: var(--wg-radius-extra-large); background: var(--wg-surface-base-default); box-shadow: var(--wg-shadow-lg); }
+.wg-modal--confirm:not(#_) .ant-modal-content { gap: 24px; }
+.wg-modal--confirm:not(#_) .ant-modal-body { display: none; }
+.wg-modal:not(#_) .ant-modal-header { flex: none; margin: 0; padding: 0 24px 0 0; background: transparent; }
+.wg-modal:not(#_) .ant-modal-title { display: flex; flex-direction: column; gap: 2px; }
+.wg-modal__title { font: var(--wg-font-title-large); color: var(--wg-text-neutral-primary); }
+.wg-modal__desc { font: var(--wg-font-body-medium); color: var(--wg-text-neutral-secondary); }
+/* Vùng bấm 24px, icon 16px nằm đúng chỗ như Figma */
+.wg-modal:not(#_) .ant-modal-close { top: 15px; inset-inline-end: 11px; width: 24px; height: 24px; color: var(--wg-text-neutral-primary); border-radius: var(--wg-radius-small); }
+.wg-modal:not(#_) .ant-modal-close:hover { background: var(--wg-surface-base-hover); }
+.wg-modal:not(#_) .ant-modal-close:focus-visible { outline: 2px solid var(--wg-border-brand-default); outline-offset: 0; }
+.wg-modal:not(#_) .ant-modal-close-x { display: flex; width: 24px; height: 24px; align-items: center; justify-content: center; font-size: 16px; line-height: 1; }
+/* Chừa 4px để viền focus không bị cắt khi nội dung cuộn */
+.wg-modal:not(#_) .ant-modal-body { flex: 0 1 auto; min-height: 0; margin: -4px; padding: 4px; overflow: auto; font: var(--wg-font-body-medium); color: var(--wg-text-neutral-primary); }
+.wg-modal:not(#_) .ant-modal-footer { display: flex; flex: none; justify-content: flex-end; gap: 8px; margin: 0; padding: 0; background: transparent; }
+.wg-modal:not(#_) .ant-modal-footer > * { margin: 0; }
