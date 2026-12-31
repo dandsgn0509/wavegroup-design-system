@@ -1,6 +1,6 @@
 /* :not(#_) nâng độ ưu tiên để thắng style antd sinh lúc chạy, không cần !important */
 .wg-btn:not(#_) {
-  gap: var(--wg-spacing-extra-small);
+  gap: var(--wg-spacing-extra-small-plus);
   padding: 0 7px;
   font: var(--wg-font-label-medium);
   box-shadow: none;

@@ -58,6 +58,7 @@ Nằm trong `preview/`. Thêm component thì khai báo trang trong `preview/page
 
 ## Khác Figma
 - **Focus**: component Figma chưa vẽ trạng thái này. Đạt duyệt 31/12: ô nhập dùng viền `Border/Brand/Default`, nút dùng viền ngoài 2px khi dùng bàn phím.
+- **Button**: icon cách chữ 6px (`spacing/extra-small-plus`), Figma vẫn để 4px (Đạt, 31/12).
 - **Nút chuyển trang, dòng Select khi rê chuột**: dùng `Surface/Base/Hover`; dòng đã chọn dùng `Surface/Base/Subtle`.
 - **Cột đang sắp xếp**: icon đổi thành một mũi tên màu `Text/Brand/Default`, Figma chỉ vẽ lúc chưa sắp xếp.
 - **MultiSelect bị khóa mà đã có giá trị**: Figma chưa vẽ, code giữ tag và bỏ nút ×.
