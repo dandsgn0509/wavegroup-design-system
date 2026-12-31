@@ -105,7 +105,7 @@ await open('#/text-area'); await page.locator('textarea').first().focus(); eq('v
 const title = async (t) => { await page.waitForFunction((x) => document.querySelector('h1')?.textContent === x, t, { timeout: 2000 }).catch(() => {}); return page.locator('h1').textContent(); };
 
 // Khung trang: tìm, menu, và mọi trang không tràn ngang
-await page.keyboard.press('Control+k'); await page.getByRole('dialog').waitFor(); await page.waitForTimeout(150); await page.keyboard.type('bang du lieu'); await page.keyboard.press('Enter');
+await page.keyboard.press('Control+k'); await page.getByRole('dialog').waitFor(); await page.waitForTimeout(150); await page.keyboard.type('bang hien danh sach'); await page.keyboard.press('Enter');
 eq('tìm ra trang Table', await title('Table'), 'Table');
 const slugs = await page.locator('.side nav a').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
 const shots = process.env.SHOTS, shot = (n) => shots && page.screenshot({ path: `${shots}/${n}.png` });

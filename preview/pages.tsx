@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Colors, Components, Install, Spacing, Typography } from './foundations';
+import { Colors, Install, Spacing, Typography } from './foundations';
+import { Overview } from './overview';
 
 export type Example = { id: string; title: string; note?: string; file: string; align?: Align };
 /** center: giữa khung · field: cột rộng 320 · full: tràn khung, dùng cho bảng */
@@ -14,6 +15,8 @@ export type Page = {
   usage?: string;
   examples?: Example[];
   props?: { name?: string; rows: Prop[]; extends?: string }[];
+  /** Tràn chiều rộng, tự có tiêu đề, không mục lục */
+  wide?: boolean;
   /** Trang không theo khuôn component */
   body?: ReactNode;
   sections?: { id: string; title: string }[];
@@ -34,15 +37,15 @@ export const GROUPS: { title: string; pages: Page[] }[] = [
   {
     title: 'Bắt đầu',
     pages: [
-      { slug: 'gioi-thieu', title: 'Giới thiệu', desc: 'Token và component Wavegroup trên Ant Design 5, lấy thông số từ file Figma Design System Wavegroup.', body: <Components />, sections: [{ id: 'component', title: 'Component' }, { id: 'nen-tang', title: 'Nền tảng' }] },
+      { slug: 'gioi-thieu', title: 'Giới thiệu', desc: 'Tổng quan token và component.', wide: true, body: <Overview />, sections: [] },
       { slug: 'cai-dat', title: 'Cài đặt', desc: 'Đưa design system vào một ứng dụng React.', body: <Install />, sections: [{ id: 'cai-goi', title: 'Cài gói' }, { id: 'boc-ung-dung', title: 'Bọc ứng dụng' }, { id: 'sua-token', title: 'Sửa token' }] },
     ],
   },
   {
     title: 'Nền tảng',
     pages: [
-      { slug: 'mau', title: 'Màu', desc: 'Màu theo vai trò, tự đổi theo nền sáng và nền tối.', body: <Colors />, sections: [{ id: 'surface', title: 'Surface' }, { id: 'text', title: 'Text' }, { id: 'border', title: 'Border' }, { id: 'khac', title: 'Biểu đồ và lớp phủ' }, { id: 'dai-mau', title: 'Dải màu gốc' }] },
-      { slug: 'chu', title: 'Chữ', desc: 'Font Inter, mỗi kiểu chữ là một biến --wg-font-*.', body: <Typography />, sections: [] },
+      { slug: 'mau', title: 'Màu', desc: 'Toàn bộ biến màu: nền, chữ, viền, biểu đồ và dải màu gốc. Tự đổi theo nền sáng và nền tối.', body: <Colors />, sections: [{ id: 'surface', title: 'Surface' }, { id: 'text', title: 'Text' }, { id: 'border', title: 'Border' }, { id: 'khac', title: 'Biểu đồ và lớp phủ' }, { id: 'dai-mau', title: 'Dải màu gốc' }] },
+      { slug: 'chu', title: 'Chữ', desc: 'Font Inter và toàn bộ kiểu chữ, từ tiêu đề lớn tới chú thích.', body: <Typography />, sections: [] },
       { slug: 'khoang-cach', title: 'Khoảng cách', desc: 'Khoảng cách, bo góc và bóng.', body: <Spacing />, sections: [{ id: 'spacing', title: 'Khoảng cách' }, { id: 'radius', title: 'Bo góc' }, { id: 'shadow', title: 'Bóng' }] },
     ],
   },
@@ -50,7 +53,7 @@ export const GROUPS: { title: string; pages: Page[] }[] = [
     title: 'Component',
     pages: [
       {
-        slug: 'button', title: 'Button', desc: 'Nút có chữ, dùng cho một thao tác.', demo: 'button-demo',
+        slug: 'button', title: 'Button', desc: 'Nút bấm để thực hiện một hành động.', demo: 'button-demo',
         usage: `import { Button } from '@wavegroup/design-system';\n\n<Button appearance="outline" intent="neutral">Huỷ</Button>`,
         examples: [
           { id: 'kieu', title: 'Kiểu', file: 'button-appearance' },
@@ -69,7 +72,7 @@ export const GROUPS: { title: string; pages: Page[] }[] = [
         ] }],
       },
       {
-        slug: 'checkbox', title: 'Checkbox', desc: 'Bật tắt một lựa chọn, hoặc chọn nhiều mục.', demo: 'checkbox-demo',
+        slug: 'checkbox', title: 'Checkbox', desc: 'Ô để chọn một hoặc nhiều mục trong danh sách, hoặc bật tắt một lựa chọn cần bấm Lưu mới có hiệu lực.', demo: 'checkbox-demo',
         usage: `import { Checkbox } from '@wavegroup/design-system';\n\n<Checkbox onChange={(e) => setOn(e.target.checked)}>Tự đăng khi nhạc được duyệt</Checkbox>`,
         examples: [{ id: 'trang-thai', title: 'Trạng thái', file: 'checkbox-state' }],
         props: [{ extends: 'Checkbox của Ant Design', rows: [
@@ -80,7 +83,7 @@ export const GROUPS: { title: string; pages: Page[] }[] = [
         ] }],
       },
       {
-        slug: 'icon-button', title: 'Icon Button', desc: 'Nút chỉ có icon, dùng khi chỗ hẹp và icon đã quen thuộc.', demo: 'icon-button-demo',
+        slug: 'icon-button', title: 'Icon Button', desc: 'Nút chỉ có icon, dùng khi chỗ hẹp và icon đã đủ nghĩa.', demo: 'icon-button-demo',
         usage: `import { Download } from 'lucide-react';\nimport { IconButton } from '@wavegroup/design-system';\n\n<IconButton aria-label="Tải bản nhạc" icon={<Download size={16} strokeWidth={1.5} />} />`,
         examples: [{ id: 'kieu', title: 'Kiểu', file: 'icon-button-appearance' }],
         props: [{ extends: 'Button, trừ kiểu link', rows: [
@@ -89,7 +92,7 @@ export const GROUPS: { title: string; pages: Page[] }[] = [
         ] }],
       },
       {
-        slug: 'input', title: 'Input', desc: 'Ô nhập một dòng.', demo: 'input-demo', align: 'field',
+        slug: 'input', title: 'Input', desc: 'Ô để nhập dữ liệu một dòng trong form, bộ lọc và thanh công cụ.', demo: 'input-demo', align: 'field',
         usage: `import { Input } from '@wavegroup/design-system';\n\n<Input placeholder="Nhập tên kênh" />`,
         examples: [
           { id: 'trong-form', title: 'Trong form', note: 'Nhãn và lời báo lỗi dùng Form của Ant Design, bấm Tạo kênh khi còn trống để xem lỗi.', file: 'input-form', align: 'field' },
@@ -98,7 +101,7 @@ export const GROUPS: { title: string; pages: Page[] }[] = [
         props: [{ extends: 'Input của Ant Design, trừ size và variant', rows: FIELD }],
       },
       {
-        slug: 'modal', title: 'Modal', desc: 'Hộp thoại phủ lên màn, dùng cho form và việc cần xác nhận.', demo: 'modal-demo',
+        slug: 'modal', title: 'Modal', desc: 'Khung nổi giữa màn hình để nhập, xem hoặc xác nhận. Cao theo nội dung.', demo: 'modal-demo',
         usage: `import { Modal } from '@wavegroup/design-system';\n\n<Modal open={open} onClose={close} onConfirm={save} title="Tạo kênh">…</Modal>`,
         examples: [
           { id: 'co', title: 'Cỡ', note: '480 xác nhận, 640 form ngắn, 800 form vừa, 960 form dài hoặc chia sẻ, 1200 có bảng, 1440 drill-down.', file: 'modal-size' },
@@ -135,7 +138,7 @@ export const GROUPS: { title: string; pages: Page[] }[] = [
         ] }],
       },
       {
-        slug: 'pagination', title: 'Pagination', desc: 'Chuyển trang và chọn số dòng mỗi trang. Table đã gắn sẵn phần này.', demo: 'pagination-demo', align: 'full',
+        slug: 'pagination', title: 'Pagination', desc: 'Chia danh sách dài thành nhiều trang và cho chọn số dòng hiện mỗi trang. Table đã gắn sẵn phần này.', demo: 'pagination-demo', align: 'full',
         usage: `import { Pagination } from '@wavegroup/design-system';\n\n<Pagination current={1} pageSize={10} total={240} onChange={load} />`,
         props: [{ rows: [
           ['current', 'number', '-', 'Trang hiện tại, bắt đầu từ 1.'],
@@ -171,7 +174,7 @@ export const GROUPS: { title: string; pages: Page[] }[] = [
         ] }],
       },
       {
-        slug: 'table', title: 'Table', desc: 'Bảng dữ liệu có chọn dòng, sắp xếp và phân trang.', demo: 'table-demo', align: 'full',
+        slug: 'table', title: 'Table', desc: 'Bảng hiện danh sách nhiều dòng, nhiều cột. Có chọn dòng, sắp xếp và phân trang.', demo: 'table-demo', align: 'full',
         usage: `import { Table } from '@wavegroup/design-system';\n\n<Table rowKey="id" dataSource={channels} columns={columns} />`,
         examples: [
           { id: 'chon-dong', title: 'Chọn dòng và thao tác', note: 'Bấm nút thùng rác để xem modal xác nhận xoá.', file: 'table-actions', align: 'full' },
@@ -190,7 +193,7 @@ export const GROUPS: { title: string; pages: Page[] }[] = [
         ],
       },
       {
-        slug: 'tag', title: 'Tag', desc: 'Nhãn ngắn cho trạng thái, thể loại. Bề rộng theo nội dung.', demo: 'tag-demo',
+        slug: 'tag', title: 'Tag', desc: 'Nhãn ngắn để phân loại hoặc báo trạng thái. Có đủ 18 màu.', demo: 'tag-demo',
         usage: `import { Tag } from '@wavegroup/design-system';\n\n<Tag color="green">Đang hoạt động</Tag>`,
         examples: [
           { id: 'mau', title: 'Màu', file: 'tag-color' },

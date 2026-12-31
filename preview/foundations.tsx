@@ -1,25 +1,9 @@
 import type { ReactNode } from 'react';
 import { colors, palette, scale, typography } from '@wavegroup/design-system';
 import { Code } from './code';
-import { GROUPS } from './pages';
-import { Link } from './router';
 
 export const kebab = (s: string) => s.toLowerCase().replace(/[\s/]+/g, '-');
 const H2 = ({ id, children }: { id: string; children: ReactNode }) => <h2 id={id}>{children}</h2>;
-
-const list = (title: string, skip?: string) => (
-  <div className="links">
-    {GROUPS.find((g) => g.title === title)!.pages.filter((p) => p.slug !== skip).map((p) => <Link key={p.slug} to={p.slug}>{p.title}</Link>)}
-  </div>
-);
-export const Components = () => (
-  <>
-    <H2 id="component">Component</H2>
-    {list('Component')}
-    <H2 id="nen-tang">Nền tảng</H2>
-    {list('Nền tảng')}
-  </>
-);
 
 export const Install = () => (
   <>

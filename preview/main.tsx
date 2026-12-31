@@ -45,14 +45,14 @@ function PageView({ page }: { page: Page }) {
   const next = PAGES[at + 1];
   return (
     <article>
-      <div className="title">
+      {!page.wide && <div className="title">
         <h1>{page.title}</h1>
         <div>
           {prev && <IconButton size="small" appearance="soft" intent="neutral" aria-label={`Trang trước: ${prev.title}`} icon={<ChevronLeft {...I} />} onClick={() => go(prev.slug)} />}
           {next && <IconButton size="small" appearance="soft" intent="neutral" aria-label={`Trang sau: ${next.title}`} icon={<ChevronRight {...I} />} onClick={() => go(next.slug)} />}
         </div>
         <p>{page.desc}</p>
-      </div>
+      </div>}
       {page.demo && <Preview file={page.demo} align={page.align} />}
       {page.usage && <><h2 id="cach-dung">Cách dùng</h2><Code code={page.usage} /></>}
       {page.examples && <h2 id="vi-du">Ví dụ</h2>}
@@ -179,10 +179,10 @@ function Docs() {
         <button type="button" className="find" onClick={() => setFinding(true)}><Search {...I} /><span>Tìm trong tài liệu</span><kbd>Ctrl K</kbd></button>
         <IconButton appearance="ghost" intent="neutral" aria-label={mode === 'light' ? 'Chuyển sang nền tối' : 'Chuyển sang nền sáng'} icon={mode === 'light' ? <Moon {...I} /> : <Sun {...I} />} onClick={() => setMode(mode === 'light' ? 'dark' : 'light')} />
       </header>
-      <div className="layout">
+      <div className={page.wide ? 'layout layout--wide' : 'layout'}>
         <aside className="side"><Nav slug={page.slug} /></aside>
         <main><PageView key={page.slug} page={page} /></main>
-        <Toc key={page.slug} page={page} />
+        {!page.wide && <Toc key={page.slug} page={page} />}
       </div>
       <Drawer open={menu} onClose={() => setMenu(false)} placement="left" width={280} title="Danh mục" closeIcon={<X {...I} />}><Nav slug={page.slug} onPick={() => setMenu(false)} /></Drawer>
       <Finder open={finding} onClose={() => setFinding(false)} />
