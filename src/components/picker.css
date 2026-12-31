@@ -56,6 +56,7 @@
 .wg-picker-popup:not(#_) .ant-picker-presets ul { width: 128px; height: auto; margin: 0; padding: 0; border: 0; }
 .wg-picker-popup:not(#_) .ant-picker-presets li { margin: 0; padding: 6px 8px; border-radius: var(--wg-radius-medium); font: var(--wg-font-body-medium); color: var(--wg-text-neutral-primary); }
 .wg-picker-popup:not(#_) .ant-picker-presets li:hover { background: var(--wg-surface-base-hover); }
+.wg-picker-popup:not(#_) .ant-picker-presets li:has(.is-picked) { background: var(--wg-surface-primary-subtle-default); color: var(--wg-text-brand-default); }
 
 .wg-time-popup:not(#_) .ant-picker-time-panel { width: auto; }
 .wg-time-popup:not(#_) .ant-picker-content { display: flex; gap: 12px; width: auto; height: 226px; padding-top: 18px; }

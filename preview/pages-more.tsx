@@ -100,7 +100,9 @@ export const MORE: Page[] = [
     slug: 'date-picker', title: 'Date Picker', desc: 'Chọn một ngày hoặc một khoảng ngày, dùng trong form và bộ lọc.', demo: 'date-picker-demo', align: 'field',
     usage: use('DatePicker, DateRangePicker', '<DatePicker value={date} onChange={setDate} />\n<DateRangePicker quickRanges value={range} onChange={setRange} />'),
     examples: [
-      ex('khoang', 'Khoảng ngày và chọn nhanh', 'date-picker-range', 'field'),
+      ex('khoang', 'Khoảng ngày', 'date-picker-range', 'field'),
+      ex('chon-nhanh', 'Khoảng ngày có chọn nhanh', 'date-picker-quick', 'field', 'Khoảng đang chọn trùng một mục bên trái thì mục đó được tô xanh.'),
+      ex('mo-san', 'Lịch mở sẵn', 'date-picker-panel', 'block', 'Hai kiểu lịch ở trạng thái mở, để xem nhanh.'),
       ex('loai', 'Tháng, năm và trạng thái', 'date-picker-type', 'field'),
     ],
     props: [
@@ -215,7 +217,7 @@ export const MORE: Page[] = [
     usage: use('DrilldownModal', "<DrilldownModal\n  open={open} onClose={close} title=\"Kênh theo doanh thu\"\n  list={{ title: 'Dự án (3)', children: <Table type=\"dashboard\" /> }}\n  detail={{ title: 'Kênh (5)', children: <Table type=\"dashboard\" /> }}\n/>"),
     props: [
       { name: 'DrilldownModal', rows: [...OPEN, ['description', 'ReactNode', '-', 'Dòng phụ dưới tiêu đề.'], ['updatedAt', 'ReactNode', '-', 'Thời điểm cập nhật số liệu.'], ['toolbar', 'ReactNode', '-', 'Nút phụ ở góc phải, ví dụ Bộ lọc. Không đặt ô chọn ngày, khoảng ngày theo dashboard.'], ['list', 'DrilldownColumn', '-', 'Cột trái. Bỏ trống thì chỉ có một bảng.'], ['detail', 'DrilldownColumn', '-', 'Cột phải.']] },
-      { name: 'DrilldownColumn', rows: [['title', 'ReactNode', '-', 'Tên cột.'], ['search', '{ value, onChange, placeholder }', '-', 'Ô tìm ở đầu cột.'], ['children', 'ReactNode', '-', 'Bảng.']] },
+      { name: 'DrilldownColumn', rows: [['title', 'ReactNode', '-', 'Tên cột.'], ['search', '{ value, onChange, placeholder }', '-', 'Ô tìm ở đầu cột.'], ['onFilter', '() => void', '-', 'Có truyền thì hiện nút Bộ lọc.'], ['filtering', 'boolean', 'false', 'Đang có điều kiện lọc, nút Bộ lọc chuyển xanh.'], ['filterPanel', 'ReactNode', '-', 'FilterSummary và FilterPanel layout="modal", nằm trên bảng.'], ['onCopyAll', '() => void', '-', 'Có truyền thì hiện nút Sao chép tất cả.'], ['children', 'ReactNode', '-', 'Bảng.']] },
     ],
   },
   {

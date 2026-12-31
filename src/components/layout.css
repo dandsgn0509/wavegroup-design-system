@@ -91,14 +91,15 @@
 .wg-modal--drill:not(#_) .ant-modal-body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 16px; }
 .wg-drill__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .wg-drill__bar small { flex: 1; font: var(--wg-font-body-small); color: var(--wg-text-neutral-secondary); }
-.wg-drill__bar > .wg-picker:not(#_) { width: 300px; }
 .wg-drill { display: grid; height: min(722px, calc(100vh - 212px)); min-height: 320px; overflow: hidden; border: 1px solid var(--wg-border-base-default); border-radius: var(--wg-radius-large); }
 .wg-drill--split { grid-template-columns: 432px minmax(0, 1fr); }
 .wg-drill > section { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .wg-drill > section + section { border-inline-start: 1px solid var(--wg-border-base-default); }
 .wg-drill header, .wg-pick header { position: static; display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; height: 48px; padding: 0 8px; border: 0; background: none; }
 .wg-drill header strong, .wg-pick strong { font: var(--wg-font-label-medium); color: var(--wg-text-neutral-primary); }
+.wg-drill header > div { display: flex; flex: none; gap: 8px; }
 .wg-drill header .wg-input { width: 320px; }
+.wg-drill .wg-filter, .wg-drill .wg-filter-summary { flex: none; padding: 0 8px 8px; border: 0; }
 .wg-drill--split > section:first-child header .wg-input { width: 240px; }
 :is(.wg-drill, .wg-pick) .wg-table { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
 :is(.wg-drill, .wg-pick) .wg-table > .ant-table-wrapper { flex: 1; min-height: 0; overflow: auto; }
@@ -120,4 +121,5 @@
 .wg-pick header { height: 56px; padding: 0 16px; gap: 8px; }
 .wg-pick header strong { flex: 1; }
 .wg-pick header .wg-input { width: 280px; }
+@media (max-width: 1200px) { .wg-drill header { flex-wrap: wrap; height: auto; min-height: 48px; padding-block: 8px; } .wg-drill header > div { flex: 0 1 auto; flex-wrap: wrap; } }
 @media (max-width: 800px) { .wg-pick, .wg-modal--pick-1200 .wg-pick, .wg-drill--split { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .wg-pick > section:first-child { max-height: 160px; } .wg-drill--split { grid-template-rows: 1fr 1fr; } .wg-drill > section + section { border-inline-start: 0; border-top: 1px solid var(--wg-border-base-default); } }

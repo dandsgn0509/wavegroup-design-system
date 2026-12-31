@@ -68,6 +68,6 @@ Nằm trong `preview/`. Thêm component thì khai báo trang trong `preview/page
 - **Lưới biểu đồ**: thêm đường kẻ ngang mảnh để dễ đọc số, và bảng số liệu ẩn cho trình đọc màn hình.
 - **Bóng của lịch**: Figma dùng một style ngoài bộ token, code dùng `shadow-lg`.
 - **Chọn năm**: hiện một thập kỷ (2020 đến 2029) theo Ant Design, Figma vẽ 2020 đến 2031.
-- **Chọn nhanh khoảng ngày**: chưa tô mục đang chọn.
+- **Modal Drill-down**: bỏ ô chọn ngày, thêm nút Bộ lọc và Sao chép tất cả cạnh ô tìm (Đạt, 31/12). File Design System chưa sửa theo.
 - **Khoảng số trong Filter**: dùng InputRange có gạch ngang, Figma vẽ mũi tên.
 - Các component thêm ngày 31/12 mới đo kích thước ở nền sáng. Nền tối chỉ xem bằng mắt.

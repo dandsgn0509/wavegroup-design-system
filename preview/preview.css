@@ -176,3 +176,4 @@ section .preview__stage { min-height: 160px; }
   .cover { padding: var(--wg-spacing-extra-large); }
 }
 .ant-drawer-close svg { flex: none; }
+.pinned-panel .wg-picker-popup:not(#_) { inset: 36px auto auto 0 !important; }

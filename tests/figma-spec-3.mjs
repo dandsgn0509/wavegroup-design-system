@@ -69,17 +69,20 @@ await on('dropdown-menu', async () => {
   const g = await read(m), i = await read(m.getByRole('menuitem')); near('menu rộng', g.w, 224); eq('menu khung', `${g.r} ${i.h}`, '6px 32'); eq('menu xoá đỏ', (await read(m.getByRole('menuitem').last())).tx, 'e7000b');
   await page.keyboard.press('Escape'); await wait(); await ex('dropdown-menu-group').getByRole('button').click(); await page.getByRole('menuitem', { name: 'Playlist' }).hover(); await page.getByText('Nhạc đêm khuya').waitFor(); ok++; await wait(); await shot('dropdown');
 });
-const pop = () => page.locator('.wg-picker-popup:visible');
+// Bỏ qua hai lịch mở sẵn trong ví dụ
+const pop = () => page.locator('body > div > .wg-picker-popup:visible, body > .wg-picker-popup:visible');
 await on('date-picker', async () => {
   const f = await read(ex('date-picker-demo').locator('.wg-picker')); eq('ô ngày', `${f.h} ${f.r} ${f.bd}`, '32 8px cad5e2');
   await ex('date-picker-demo').locator('input').click(); await pop().waitFor(); await wait();
   let g = await read(pop().locator('.ant-picker-panel-container')); near('bảng ngày rộng', g.w, 250); near('bảng ngày cao', g.h, 280); eq('bảng ngày khung', `${g.r} ${g.bg}`, '12px ffffff'); await shot('date');
   const d = await read(pop().locator('.ant-picker-cell-in-view .ant-picker-cell-inner')); eq('ô ngày cỡ', `${size(d)} ${d.r}`, '32x32 6px'); eq('tuần bắt đầu thứ hai', await pop().locator('thead th').first().textContent(), 'T2');
   await pop().locator('.ant-picker-cell-in-view').nth(14).click(); await wait(300); eq('chọn ngày', (await ex('date-picker-demo').locator('input').inputValue()).slice(0, 3), '15/');
-  const r = ex('date-picker-range').locator('input'); await r.first().click(); await pop().waitFor(); await wait(); g = await read(pop().locator('.ant-picker-panel-container')); near('bảng khoảng rộng', g.w, 643); near('bảng khoảng cao', g.h, 280); near('bảng khoảng cách ô', g.y - (await read(ex('date-picker-range').locator('.wg-picker'))).bottom, 4); await shot('range');
-  await pop().getByText('7 ngày', { exact: false }).first().click(); await wait(); eq('chọn nhanh', (await r.first().inputValue()) !== '' && (await r.last().inputValue()) !== '', true);
-  await ex('date-picker-type').getByLabel('Tháng').click(); await pop().waitFor(); await wait(); g = await read(pop().locator('.ant-picker-panel-container')); near('bảng tháng rộng', g.w, 250); near('bảng tháng cao', g.h, 258); await shot('month');
+  const r = ex('date-picker-quick').locator('input'); await r.first().click(); await pop().waitFor(); await wait(); g = await read(pop().locator('.ant-picker-panel-container')); near('bảng khoảng rộng', g.w, 643); near('bảng khoảng cao', g.h, 280); near('bảng khoảng cách ô', g.y - (await read(ex('date-picker-quick').locator('.wg-picker'))).bottom, 4); await shot('range');
+  const q = pop().locator('.ant-picker-presets li'); eq('mục chọn nhanh được tô', await q.filter({ has: page.locator('.is-picked') }).textContent(), '7 ngày trước'); eq('màu mục chọn nhanh', `${(await read(q.nth(1))).bg} ${(await read(q.nth(1))).tx}`, 'eff6ff 155dfc');
+  await q.nth(2).click(); await wait(300); await r.first().click(); await wait(300); eq('đổi mục chọn nhanh', await q.filter({ has: page.locator('.is-picked') }).textContent(), '30 ngày trước'); await page.keyboard.press('Escape'); await wait();
+  await ex('date-picker-type').getByLabel('Tháng').click(); await pop().waitFor(); await wait(); g = await read(pop().locator('.ant-picker-panel-container')); near('bảng tháng rộng', g.w, 250); near('bảng tháng cao', g.h, 258); eq('chữ ô tháng', (await pop().locator('.ant-picker-cell-inner').allTextContents()).join(), 'T1,T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12'); await shot('month');
 });
+await on('date-picker', async () => { await wait(400); for (const n of [0, 1]) { const b = ex('date-picker-panel').locator('.pinned-panel').nth(n), i = await read(b.locator('.wg-picker')), c = await read(b.locator('.ant-picker-panel-container')); near(`lịch mở sẵn ${n} nằm dưới ô`, c.y - i.bottom, 4); } });
 await on('time-picker', async () => {
   await ex('time-picker-demo').locator('input').click(); await pop().waitFor(); await wait(); const g = await read(pop().locator('.ant-picker-panel-container')); near('bảng giờ rộng', g.w, 179); near('bảng giờ cao', g.h, 256);
   eq('ô giờ', size(await read(pop().locator('.ant-picker-time-panel-cell-inner'))), '64x32'); await shot('time');
@@ -120,7 +123,7 @@ await on('bulk-action', async () => {
 });
 await on('drawer', async () => {
   await ex('drawer-demo').getByRole('button').click(); const d = page.locator('.ant-drawer-content-wrapper:visible'); await d.waitFor(); await wait(400); const g = await read(d); eq('drawer', `${g.w} ${g.right} ${g.h}`, '480 1600 1000'); await shot('drawer');
-  await page.getByRole('dialog').getByRole('button', { name: 'Lưu' }).click(); await wait(400); eq('lưu thì đóng', await d.count(), 0);
+  await page.getByRole('dialog').getByRole('button', { name: 'Lưu' }).click(); await d.waitFor({ state: 'hidden' }); ok++;
 });
 await on('filter', async () => {
   const c = ex('filter-demo'), apply = c.getByRole('button', { name: 'Áp dụng' }); eq('chưa đổi thì khóa Áp dụng', await apply.isDisabled(), true); near('ô lọc cao', (await read(c.locator('.wg-filter__field'))).h, 58);
@@ -133,6 +136,10 @@ await on('filter', async () => {
 await on('modal-drill-down', async () => {
   await ex('modal-drilldown-demo').getByRole('button').click(); const m = page.locator('.ant-modal-content'); await m.waitFor(); await wait(300); const g = await read(m); eq('drill-down rộng', g.w, 1440); eq('drill-down khung bảng cao', (await read(m.locator('.wg-drill'))).h, 722); eq('drill-down không có lọc ngày', await m.locator('.wg-picker').count(), 0); await shot('drill');
   await m.getByText('Nhạc ngủ').click(); await m.getByText('Kênh (4)').waitFor(); ok++; const f = m.getByPlaceholder('Tìm kênh'); await f.fill('xyz'); await m.getByText('Kênh (0)').waitFor(); ok++; await f.fill('');
+  const sb = await read(m.locator('.wg-input').nth(1)), fb = await read(m.getByRole('button', { name: 'Bộ lọc' })), cb = await read(m.getByRole('button', { name: 'Sao chép tất cả' })); near('Bộ lọc cạnh ô tìm', fb.x - sb.right, 8); near('Sao chép cạnh Bộ lọc', cb.x - fb.right, 8); near('Sao chép rộng', cb.w, 133);
+  await m.getByRole('button', { name: 'Bộ lọc' }).click(); await m.locator('.wg-input-range input').first().fill('700000'); await page.keyboard.press('Tab'); await wait(); await shot('drill-filter'); eq('chưa Áp dụng thì chưa lọc', await m.getByText('Kênh (4)').count(), 1);
+  await m.getByRole('button', { name: 'Áp dụng' }).click(); await m.getByText('Kênh (2)').waitFor(); ok++; await shot('drill-applied');
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']); await m.getByRole('button', { name: 'Sao chép tất cả' }).click(); await page.locator('.wg-message', { hasText: 'Đã sao chép 2 kênh' }).waitFor(); eq('nội dung sao chép', (await page.evaluate(() => navigator.clipboard.readText())).split('\n').length, 2);
   await page.keyboard.press('Escape'); await wait(300); eq('Esc đóng', await m.isVisible(), false);
 });
 await on('modal-picker', async () => {

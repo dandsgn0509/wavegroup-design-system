@@ -2,6 +2,7 @@ import { DatePicker as AntDatePicker, TimePicker as AntTimePicker, type DatePick
 import viVN from 'antd/es/date-picker/locale/vi_VN';
 import dayjs, { type Dayjs } from 'dayjs';
 import 'dayjs/locale/vi';
+import { useState } from 'react';
 import { ArrowRight, Calendar, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
 
 dayjs.locale('vi'); // tuần bắt đầu từ Thứ 2
@@ -17,8 +18,11 @@ const locale: typeof viVN = {
     shortMonths: Array.from({ length: 12 }, (_, i) => `T${i + 1}`),
   },
 };
+// Đầu lịch ghi "Tháng 1, 2026", trong ô chọn tháng ghi gọn T1 để không xuống dòng
+const cellRender: AntDateProps['cellRender'] = (current, info) =>
+  info.type === 'month' ? <div className="ant-picker-cell-inner">T{(current as Dayjs).month() + 1}</div> : info.originNode;
 const base = {
-  locale,
+  locale, cellRender,
   prevIcon: <ChevronLeft {...I} />, nextIcon: <ChevronRight {...I} />,
   superPrevIcon: <ChevronLeft {...I} />, superNextIcon: <ChevronRight {...I} />,
 };
@@ -56,13 +60,21 @@ export type DateRangePickerProps = Shared & Pick<AntDateProps, 'disabledDate' | 
   quickRanges?: boolean | QuickRange[];
   placeholder?: [string, string];
 };
-export const DateRangePicker = ({ id, className, quickRanges, placeholder = ['Ngày bắt đầu', 'Ngày kết thúc'], onChange, ...rest }: DateRangePickerProps) => (
-  <AntDatePicker.RangePicker
-    {...base} {...rest} id={id ? { start: id } : undefined} placeholder={placeholder} format={FORMAT.date} separator={<ArrowRight {...I} />} suffixIcon={<Calendar {...I} />}
-    presets={quickRanges === true ? QUICK_RANGES : quickRanges || undefined}
-    classNames={popup} className={cx('wg-picker wg-picker--range', className)} onChange={(v) => onChange?.(v)}
-  />
-);
+const rangeOf = (q: QuickRange) => (typeof q.value === 'function' ? q.value() : q.value);
+export function DateRangePicker({ id, className, quickRanges, value, defaultValue, placeholder = ['Ngày bắt đầu', 'Ngày kết thúc'], onChange, ...rest }: DateRangePickerProps) {
+  const [inner, setInner] = useState<DateRange>(defaultValue ?? null);
+  const now = value === undefined ? inner : value;
+  const quick = quickRanges === true ? QUICK_RANGES : quickRanges || undefined;
+  // Khoảng đang chọn trùng một mục chọn nhanh thì tô mục đó
+  const picked = quick?.find((q) => rangeOf(q).every((d, i) => d.isSame(now?.[i] ?? null, 'day')));
+  return (
+    <AntDatePicker.RangePicker
+      {...base} {...rest} value={now} id={id ? { start: id } : undefined} placeholder={placeholder} format={FORMAT.date} separator={<ArrowRight {...I} />} suffixIcon={<Calendar {...I} />}
+      presets={quick?.map((q) => ({ value: q.value, label: q === picked ? <span className="is-picked">{q.label}</span> : q.label }))}
+      classNames={popup} className={cx('wg-picker wg-picker--range', className)} onChange={(v) => { setInner(v); onChange?.(v); }}
+    />
+  );
+}
 
 export type TimePickerProps = Shared & Pick<AntTimeProps, 'placeholder' | 'disabledTime'> & {
   value?: Dayjs | null;

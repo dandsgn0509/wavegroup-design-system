@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { ListFilter, X } from 'lucide-react';
-import { IconButton } from './Button';
+import { Copy, ListFilter, X } from 'lucide-react';
+import { Button, IconButton } from './Button';
 import { SearchInput } from './Input';
 import { Modal, type ModalProps } from './Modal';
 import { plainText } from './Select';
@@ -9,6 +9,14 @@ import { Table, type TableColumn } from './Table';
 export type DrilldownColumn = {
   title: ReactNode;
   search?: { value: string; onChange: (value: string) => void; placeholder?: string };
+  /** Có truyền thì hiện nút Bộ lọc cạnh ô tìm, bấm để mở hoặc đóng filterPanel */
+  onFilter?: () => void;
+  /** Đang có điều kiện lọc: nút Bộ lọc chuyển xanh */
+  filtering?: boolean;
+  /** <FilterSummary /> và <FilterPanel layout="modal" />, nằm trên bảng */
+  filterPanel?: ReactNode;
+  /** Có truyền thì hiện nút Sao chép tất cả */
+  onCopyAll?: () => void;
   /** Thường là <Table type="dashboard" /> */
   children: ReactNode;
 };
@@ -21,9 +29,17 @@ export type DrilldownModalProps = Pick<ModalProps, 'open' | 'onClose' | 'title' 
   list?: DrilldownColumn;
   detail: DrilldownColumn;
 };
-const Column = ({ title, search, children }: DrilldownColumn) => (
+const Column = ({ title, search, onFilter, filtering, filterPanel, onCopyAll, children }: DrilldownColumn) => (
   <section>
-    <header><strong>{title}</strong>{search && <SearchInput value={search.value} placeholder={search.placeholder} aria-label={search.placeholder ?? 'Tìm kiếm'} onChange={(e) => search.onChange(e.target.value)} />}</header>
+    <header>
+      <strong>{title}</strong>
+      <div>
+        {search && <SearchInput value={search.value} placeholder={search.placeholder} aria-label={search.placeholder ?? 'Tìm kiếm'} onChange={(e) => search.onChange(e.target.value)} />}
+        {onFilter && <Button appearance={filtering ? 'soft' : 'outline'} intent={filtering ? 'brand' : 'neutral'} icon={<ListFilter size={16} strokeWidth={1.5} />} onClick={onFilter}>Bộ lọc</Button>}
+        {onCopyAll && <Button appearance="outline" intent="neutral" icon={<Copy size={16} strokeWidth={1.5} />} onClick={onCopyAll}>Sao chép tất cả</Button>}
+      </div>
+    </header>
+    {filterPanel}
     {children}
   </section>
 );
