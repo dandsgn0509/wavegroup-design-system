@@ -1,0 +1,35 @@
+{
+  "source": "Figma MVK0DkkD5fTtJnCPf2PyWb: Button 162653:269, Icon Button 162662:265, Tag 162495:110, Input 162681:98, Textarea 162682:1448, Search 162698:1506, Password 162701:1499. Đọc 30/12/2026",
+  "buttonGeo": { "large": [36, 8], "medium": [32, 6], "small": [28, 4], "width": 58 },
+  "button": [
+    "solid/brand/default 155dfc - ffffff","solid/brand/hover 2b7fff - ffffff","solid/brand/active 1447e6 - ffffff","solid/brand/disabled e2e8f0 - 90a1b9",
+    "solid/neutral/default 0f172b - ffffff","solid/neutral/hover 1d293d - ffffff","solid/neutral/active 314158 - ffffff","solid/neutral/disabled e2e8f0 - 90a1b9",
+    "solid/danger/default e7000b - ffffff","solid/danger/hover fb2c36 - ffffff","solid/danger/active c10007 - ffffff","solid/danger/disabled e2e8f0 - 90a1b9",
+    "soft/brand/default eff6ff - 155dfc","soft/brand/hover dbeafe - 2b7fff","soft/brand/active bedbff - 1447e6","soft/brand/disabled e2e8f0 - 90a1b9",
+    "soft/neutral/default f1f5f9 - 0f172b","soft/neutral/hover e2e8f0 - 0f172b","soft/neutral/active cad5e2 - 0f172b","soft/neutral/disabled e2e8f0 - 90a1b9",
+    "soft/danger/default fef2f2 - e7000b","soft/danger/hover ffe2e2 - fb2c36","soft/danger/active ffc9c9 - c10007","soft/danger/disabled e2e8f0 - 90a1b9",
+    "outline/brand/default - 155dfc 155dfc","outline/brand/hover - 2b7fff 2b7fff","outline/brand/active - 1447e6 1447e6","outline/brand/disabled - e2e8f0 90a1b9",
+    "outline/neutral/default - cad5e2 0f172b","outline/neutral/hover - 90a1b9 0f172b","outline/neutral/active f1f5f9 90a1b9 0f172b","outline/neutral/disabled - e2e8f0 90a1b9",
+    "outline/danger/default - e7000b e7000b","outline/danger/hover - fb2c36 fb2c36","outline/danger/active - c10007 c10007","outline/danger/disabled - e2e8f0 90a1b9",
+    "ghost/brand/default - - 155dfc","ghost/brand/hover dbeafe - 2b7fff","ghost/brand/active bedbff - 1447e6","ghost/brand/disabled - - 90a1b9",
+    "ghost/neutral/default - - 0f172b","ghost/neutral/hover e2e8f0 - 0f172b","ghost/neutral/active cad5e2 - 0f172b","ghost/neutral/disabled - - 90a1b9",
+    "ghost/danger/default - - e7000b","ghost/danger/hover ffe2e2 - fb2c36","ghost/danger/active ffc9c9 - c10007","ghost/danger/disabled - - 90a1b9",
+    "link/brand/default - - 155dfc","link/brand/hover - - 2b7fff","link/brand/active - - 1447e6","link/brand/disabled - - 90a1b9",
+    "link/neutral/default - - 0f172b","link/neutral/hover - - 45556c","link/neutral/active - - 0f172b","link/neutral/disabled - - 90a1b9",
+    "link/danger/default - - e7000b","link/danger/hover - - fb2c36","link/danger/active - - c10007","link/danger/disabled - - 90a1b9"
+  ],
+  "tagLight": {
+    "slate":"f8fafc e2e8f0 314158","red":"fef2f2 ffc9c9 c10007","orange":"fff7ed ffd6a7 ca3500","amber":"fffbeb fee685 bb4d00","yellow":"fefce8 fff085 a65f00","lime":"f7fee7 d8f999 497d00",
+    "green":"f0fdf4 b9f8cf 008236","emerald":"ecfdf5 a4f4cf 007a55","teal":"f0fdfa 96f7e4 00786f","cyan":"ecfeff a2f4fd 007595","sky":"f0f9ff b8e6fe 0069a8","blue":"eff6ff bedbff 1447e6",
+    "indigo":"eef2ff c6d2ff 432dd7","violet":"f5f3ff ddd6ff 7008e7","purple":"faf5ff e9d4ff 8200db","fuchsia":"fdf4ff f6cfff a800b7","pink":"fdf2f8 fccee8 c6005c","rose":"fff1f2 ffccd3 c70036"
+  },
+  "tagDark": {
+    "slate":"1d293d 314158 cad5e2","red":"9f0712 c10007 ffa2a2","orange":"9f2d00 ca3500 ffb86a","amber":"973c00 bb4d00 ffd230","yellow":"894b00 a65f00 ffdf20","lime":"3c6300 497d00 bbf451",
+    "green":"016630 008236 7bf1a8","emerald":"006045 007a55 5ee9b5","teal":"005f5a 00786f 46ecd5","cyan":"005f78 007595 53eafd","sky":"00598a 0069a8 74d4ff","blue":"193cb8 1447e6 8ec5ff",
+    "indigo":"372aac 432dd7 a3b3ff","violet":"5d0ec0 7008e7 c4b4ff","purple":"6e11b0 8200db dab2ff","fuchsia":"8a0194 a800b7 f4a8ff","pink":"a3004c c6005c fda5d5","rose":"a50036 c70036 ffa1ad"
+  },
+  "field": {
+    "on": "ffffff cad5e2", "hover": "ffffff 2b7fff", "error": "ffffff e7000b", "disabled": "e2e8f0 e2e8f0",
+    "text": { "empty": "90a1b9", "filled": "0f172b", "disabled": "90a1b9" }
+  }
+}

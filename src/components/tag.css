@@ -1,0 +1,30 @@
+.wg-tag:not(#_) { display: inline-flex; align-items: center; gap: var(--wg-spacing-small); width: max-content; height: 28px; margin: 0; padding: 0 7px; font: var(--wg-font-body-medium); border: 1px solid var(--tag-bd); border-radius: var(--wg-radius-small); color: var(--tag-tx); background: var(--tag-bg); }
+.wg-tag--input:not(#_) { height: 24px; gap: var(--wg-spacing-extra-small); }
+.wg-tag:not(#_) > * { margin: 0; }
+.wg-tag:not(#_) svg { display: block; flex: none; width: 16px; height: 16px; }
+.wg-tag:not(#_) .ant-tag-close-icon { display: inline-flex; margin: 0; color: inherit; }
+
+.wg-add-tag { display: inline-flex; align-items: center; gap: var(--wg-spacing-extra-small); width: max-content; height: 28px; padding: 0 7px; font: var(--wg-font-label-medium); cursor: pointer; border: 1px dashed var(--wg-slate-200); border-radius: var(--wg-radius-small); color: var(--wg-slate-600); background: transparent; }
+.wg-add-tag:hover { background: var(--wg-slate-100); border-color: var(--wg-slate-300); }
+.wg-add-tag:focus-visible { outline: 2px solid var(--wg-border-brand-default); outline-offset: 2px; }
+[data-wg-theme='dark'] .wg-add-tag { border-color: var(--wg-slate-700); color: var(--wg-slate-300); }
+[data-wg-theme='dark'] .wg-add-tag:hover { background: var(--wg-slate-800); border-color: var(--wg-slate-600); }
+
+.wg-tag--slate { --tag-bg: var(--wg-tag-slate-bg); --tag-bd: var(--wg-tag-slate-border); --tag-tx: var(--wg-tag-slate-text); }
+.wg-tag--red { --tag-bg: var(--wg-tag-red-bg); --tag-bd: var(--wg-tag-red-border); --tag-tx: var(--wg-tag-red-text); }
+.wg-tag--orange { --tag-bg: var(--wg-tag-orange-bg); --tag-bd: var(--wg-tag-orange-border); --tag-tx: var(--wg-tag-orange-text); }
+.wg-tag--amber { --tag-bg: var(--wg-tag-amber-bg); --tag-bd: var(--wg-tag-amber-border); --tag-tx: var(--wg-tag-amber-text); }
+.wg-tag--yellow { --tag-bg: var(--wg-tag-yellow-bg); --tag-bd: var(--wg-tag-yellow-border); --tag-tx: var(--wg-tag-yellow-text); }
+.wg-tag--lime { --tag-bg: var(--wg-tag-lime-bg); --tag-bd: var(--wg-tag-lime-border); --tag-tx: var(--wg-tag-lime-text); }
+.wg-tag--green { --tag-bg: var(--wg-tag-green-bg); --tag-bd: var(--wg-tag-green-border); --tag-tx: var(--wg-tag-green-text); }
+.wg-tag--emerald { --tag-bg: var(--wg-tag-emerald-bg); --tag-bd: var(--wg-tag-emerald-border); --tag-tx: var(--wg-tag-emerald-text); }
+.wg-tag--teal { --tag-bg: var(--wg-tag-teal-bg); --tag-bd: var(--wg-tag-teal-border); --tag-tx: var(--wg-tag-teal-text); }
+.wg-tag--cyan { --tag-bg: var(--wg-tag-cyan-bg); --tag-bd: var(--wg-tag-cyan-border); --tag-tx: var(--wg-tag-cyan-text); }
+.wg-tag--sky { --tag-bg: var(--wg-tag-sky-bg); --tag-bd: var(--wg-tag-sky-border); --tag-tx: var(--wg-tag-sky-text); }
+.wg-tag--blue { --tag-bg: var(--wg-tag-blue-bg); --tag-bd: var(--wg-tag-blue-border); --tag-tx: var(--wg-tag-blue-text); }
+.wg-tag--indigo { --tag-bg: var(--wg-tag-indigo-bg); --tag-bd: var(--wg-tag-indigo-border); --tag-tx: var(--wg-tag-indigo-text); }
+.wg-tag--violet { --tag-bg: var(--wg-tag-violet-bg); --tag-bd: var(--wg-tag-violet-border); --tag-tx: var(--wg-tag-violet-text); }
+.wg-tag--purple { --tag-bg: var(--wg-tag-purple-bg); --tag-bd: var(--wg-tag-purple-border); --tag-tx: var(--wg-tag-purple-text); }
+.wg-tag--fuchsia { --tag-bg: var(--wg-tag-fuchsia-bg); --tag-bd: var(--wg-tag-fuchsia-border); --tag-tx: var(--wg-tag-fuchsia-text); }
+.wg-tag--pink { --tag-bg: var(--wg-tag-pink-bg); --tag-bd: var(--wg-tag-pink-border); --tag-tx: var(--wg-tag-pink-text); }
+.wg-tag--rose { --tag-bg: var(--wg-tag-rose-bg); --tag-bd: var(--wg-tag-rose-border); --tag-tx: var(--wg-tag-rose-text); }

@@ -1,0 +1,26 @@
+.wg-input:not(#_) { height: var(--wg-sizing-medium); padding: 0 7px; border-radius: var(--wg-radius-large); font: var(--wg-font-body-medium); }
+.wg-input:not(#_) input { font: inherit; }
+.wg-input:not(#_) input::placeholder, .wg-input:not(#_)::placeholder { color: var(--wg-text-neutral-placeholder); }
+.wg-input:not(#_):is(:disabled, .ant-input-affix-wrapper-disabled) { color: var(--wg-text-neutral-disabled); background: var(--wg-surface-base-disabled); border-color: var(--wg-border-base-disabled); }
+.wg-input:not(#_) input:disabled { color: inherit; }
+
+.wg-input:not(#_) :is(.ant-input-prefix, .ant-input-suffix) { margin-inline: 0; }
+.wg-input.ant-input-affix-wrapper:not(#_) { gap: var(--wg-spacing-extra-small); }
+.wg-input.ant-input-affix-wrapper:not(#_)::before { display: none; }
+.wg-input svg { display: block; flex: none; }
+.wg-input--search:not(#_) .ant-input-prefix { color: var(--wg-text-neutral-placeholder); }
+.wg-input--search:not(#_):has(input:not(:placeholder-shown)) .ant-input-prefix { color: var(--wg-text-neutral-primary); }
+.wg-input--search:not(#_) .ant-input-clear-icon { margin: 0; font-size: 16px; color: var(--wg-text-neutral-secondary); }
+.wg-input--password:not(#_) .ant-input-suffix { color: var(--wg-text-neutral-secondary); }
+.wg-input--password:not(#_) .ant-input-suffix svg { cursor: pointer; }
+.wg-input.ant-input-affix-wrapper-disabled:not(#_) :is(.ant-input-prefix, .ant-input-suffix) { color: var(--wg-text-neutral-disabled); }
+
+.wg-textarea { display: flex; flex-direction: column; gap: var(--wg-spacing-extra-small); min-height: 80px; padding: 5px 7px; background: var(--wg-surface-base-default); border: 1px solid var(--wg-border-base-default); border-radius: var(--wg-radius-large); }
+.wg-textarea:hover { border-color: var(--wg-border-brand-hover); }
+.wg-textarea:focus-within { border-color: var(--wg-border-brand-default); }
+.wg-textarea--error, .wg-textarea--error:is(:hover, :focus-within) { border-color: var(--wg-border-danger-default); }
+.wg-textarea--disabled, .wg-textarea--disabled:hover { background: var(--wg-surface-base-disabled); border-color: var(--wg-border-base-disabled); }
+.wg-textarea:not(#_) textarea { flex: 1 0 auto; min-height: 50px; padding: 0; border-radius: 0; background: transparent; font: var(--wg-font-body-medium); resize: vertical; }
+.wg-textarea:not(#_) textarea:disabled { color: var(--wg-text-neutral-disabled); resize: none; }
+.wg-textarea__count { font: var(--wg-font-caption-medium); text-align: right; color: var(--wg-text-neutral-subtle); }
+.wg-textarea--disabled .wg-textarea__count { color: var(--wg-text-neutral-disabled); }

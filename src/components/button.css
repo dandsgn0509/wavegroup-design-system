@@ -1,0 +1,51 @@
+/* :not(#_) nâng độ ưu tiên để thắng style antd sinh lúc chạy, không cần !important */
+.wg-btn:not(#_) {
+  gap: var(--wg-spacing-extra-small);
+  padding: 0 7px;
+  font: var(--wg-font-label-medium);
+  box-shadow: none;
+  color: var(--tx);
+  background: var(--bg, transparent);
+  border: 1px solid var(--bd, transparent);
+}
+.wg-btn--large:not(#_) { height: var(--wg-sizing-large); border-radius: var(--wg-radius-large); }
+.wg-btn--medium:not(#_) { height: var(--wg-sizing-medium); border-radius: var(--wg-radius-medium); }
+.wg-btn--small:not(#_) { height: var(--wg-sizing-small); border-radius: var(--wg-radius-small); }
+
+.wg-btn:not(#_):not(:disabled):hover { color: var(--tx-h); background: var(--bg-h, transparent); border-color: var(--bd-h, transparent); }
+.wg-btn:not(#_):not(:disabled):active { color: var(--tx-a); background: var(--bg-a, transparent); border-color: var(--bd-a, transparent); }
+.wg-btn:not(#_):disabled { color: var(--wg-text-neutral-disabled); background: var(--bg-d, transparent); border-color: var(--bd-d, transparent); }
+/* Figma chưa có trạng thái Focus. Viền này để người dùng bàn phím biết đang ở đâu */
+.wg-btn:not(#_):focus-visible { outline: 2px solid var(--wg-border-brand-default); outline-offset: 2px; }
+
+.wg-btn .ant-btn-icon, .wg-btn__trailing { display: inline-flex; font-size: 16px; line-height: 1; }
+.wg-btn svg { width: 16px; height: 16px; }
+.wg-btn--icon-only:not(#_) { padding: 0; }
+.wg-btn--icon-only.wg-btn--large:not(#_) { width: var(--wg-sizing-large); }
+.wg-btn--icon-only.wg-btn--medium:not(#_) { width: var(--wg-sizing-medium); }
+.wg-btn--icon-only.wg-btn--small:not(#_) { width: var(--wg-sizing-small); }
+
+/* Chữ của soft, outline, ghost, link */
+.wg-btn--brand { --tx: var(--wg-text-brand-default); --tx-h: var(--wg-text-brand-hover); --tx-a: var(--wg-text-brand-active); }
+.wg-btn--danger { --tx: var(--wg-text-danger-default); --tx-h: var(--wg-text-danger-hover); --tx-a: var(--wg-text-danger-active); }
+.wg-btn--neutral { --tx: var(--wg-text-neutral-primary); --tx-h: var(--wg-text-neutral-primary); --tx-a: var(--wg-text-neutral-primary); }
+.wg-btn--link.wg-btn--neutral { --tx-h: var(--wg-text-neutral-secondary); }
+
+.wg-btn--solid { --bg-d: var(--wg-surface-base-disabled); }
+.wg-btn--solid.wg-btn--brand, .wg-btn--solid.wg-btn--danger { --tx: var(--wg-text-neutral-on-color); --tx-h: var(--wg-text-neutral-on-color); --tx-a: var(--wg-text-neutral-on-color); }
+.wg-btn--solid.wg-btn--neutral { --tx: var(--wg-text-neutral-inverse); --tx-h: var(--wg-text-neutral-inverse); --tx-a: var(--wg-text-neutral-inverse); --bg: var(--wg-surface-base-inverse); --bg-h: var(--wg-surface-base-inverse-hover); --bg-a: var(--wg-surface-base-inverse-active); }
+.wg-btn--solid.wg-btn--brand { --bg: var(--wg-surface-primary-bold-default); --bg-h: var(--wg-surface-primary-bold-hover); --bg-a: var(--wg-surface-primary-bold-active); }
+.wg-btn--solid.wg-btn--danger { --bg: var(--wg-surface-danger-bold-default); --bg-h: var(--wg-surface-danger-bold-hover); --bg-a: var(--wg-surface-danger-bold-active); }
+
+.wg-btn--soft { --bg-d: var(--wg-surface-base-disabled); }
+.wg-btn--soft.wg-btn--brand { --bg: var(--wg-surface-primary-subtle-default); }
+.wg-btn--soft.wg-btn--danger { --bg: var(--wg-surface-danger-subtle-default); }
+.wg-btn--soft.wg-btn--neutral { --bg: var(--wg-surface-base-subtle); }
+:is(.wg-btn--soft, .wg-btn--ghost).wg-btn--brand { --bg-h: var(--wg-surface-primary-subtle-hover); --bg-a: var(--wg-surface-primary-subtle-active); }
+:is(.wg-btn--soft, .wg-btn--ghost).wg-btn--danger { --bg-h: var(--wg-surface-danger-subtle-hover); --bg-a: var(--wg-surface-danger-subtle-active); }
+:is(.wg-btn--soft, .wg-btn--ghost).wg-btn--neutral { --bg-h: var(--wg-surface-base-hover); --bg-a: var(--wg-surface-base-active); }
+
+.wg-btn--outline { --bd-d: var(--wg-border-base-disabled); }
+.wg-btn--outline.wg-btn--brand { --bd: var(--wg-border-brand-default); --bd-h: var(--wg-border-brand-hover); --bd-a: var(--wg-border-brand-active); }
+.wg-btn--outline.wg-btn--danger { --bd: var(--wg-border-danger-default); --bd-h: var(--wg-border-danger-hover); --bd-a: var(--wg-border-danger-active); }
+.wg-btn--outline.wg-btn--neutral { --bd: var(--wg-border-base-default); --bd-h: var(--wg-border-base-strong); --bd-a: var(--wg-border-base-strong); --bg-a: var(--wg-surface-base-subtle); }

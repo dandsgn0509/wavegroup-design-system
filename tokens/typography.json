@@ -1,0 +1,9 @@
+{
+  "Display/Large":["Inter",700,48,56],"Display/Medium":["Inter",700,40,48],"Display/Small":["Inter",700,32,40],
+  "Heading/Large":["Inter",600,28,36],"Heading/Medium":["Inter",600,24,32],"Heading/Small":["Inter",600,20,28],
+  "Title/Large":["Inter",600,18,24],"Title/Medium":["Inter",600,15,22],"Title/Small":["Inter",600,13,20],
+  "Label/Large":["Inter",500,15,20],"Label/Medium":["Inter",500,13,18],"Label/Small":["Inter",500,11,16],
+  "Body/Large":["Inter",400,15,24],"Body/Medium":["Inter",400,13,20],"Body/Small":["Inter",400,11,18],
+  "Caption/Medium":["Inter",400,11,14],"Caption/Small":["Inter",400,10,14],
+  "Code/Medium":["Roboto Mono",400,13,20],"Code/Small":["Roboto Mono",400,11,18]
+}

@@ -1,0 +1,111 @@
+# Màu theo vai trò (Figma: Mapped / Colors). Cột: tên | light | dark
+Surface/Base/Default | White | Slate/900
+Surface/Base/Subtle | Slate/100 | Slate/700
+Surface/Base/Elevated | White | Slate/800
+Surface/Base/Sunken | Slate/100 | Slate/950
+Surface/Base/Inverse | Slate/900 | White
+Surface/Base/Inverse Hover | Slate/800 | Slate/100
+Surface/Base/Inverse Active | Slate/700 | Slate/200
+Surface/Base/Selected | Blue/100 | Blue/900
+Surface/Base/Disabled | Slate/200 | Slate/800
+Surface/Base/Hover | Slate/200 | Slate/600
+Surface/Base/Active | Slate/300 | Slate/500
+Surface/Primary/Bold/Default | Blue/600 | Blue/500
+Surface/Primary/Bold/Hover | Blue/500 | Blue/400
+Surface/Primary/Bold/Active | Blue/700 | Blue/600
+Surface/Primary/Subtle/Default | Blue/50 | Blue/950
+Surface/Primary/Subtle/Hover | Blue/100 | Blue/900
+Surface/Primary/Subtle/Active | Blue/200 | Blue/800
+Surface/Danger/Bold/Default | Red/600 | Red/500
+Surface/Danger/Bold/Hover | Red/500 | Red/400
+Surface/Danger/Bold/Active | Red/700 | Red/600
+Surface/Danger/Subtle/Default | Red/50 | Red/950
+Surface/Danger/Subtle/Hover | Red/100 | Red/900
+Surface/Danger/Subtle/Active | Red/200 | Red/800
+Surface/Warning/Bold/Default | Amber/600 | Amber/500
+Surface/Warning/Bold/Hover | Amber/500 | Amber/400
+Surface/Warning/Bold/Active | Amber/700 | Amber/600
+Surface/Warning/Subtle/Default | Amber/50 | Amber/950
+Surface/Warning/Subtle/Hover | Amber/100 | Amber/900
+Surface/Warning/Subtle/Active | Amber/200 | Amber/800
+Surface/Success/Bold/Default | Green/600 | Green/500
+Surface/Success/Bold/Hover | Green/500 | Green/400
+Surface/Success/Bold/Active | Green/700 | Green/600
+Surface/Success/Subtle/Default | Green/50 | Green/950
+Surface/Success/Subtle/Hover | Green/100 | Green/900
+Surface/Success/Subtle/Active | Green/200 | Green/800
+Surface/Information/Bold/Default | Sky/600 | Sky/500
+Surface/Information/Bold/Hover | Sky/500 | Sky/400
+Surface/Information/Bold/Active | Sky/700 | Sky/600
+Surface/Information/Subtle/Default | Sky/50 | Sky/950
+Surface/Information/Subtle/Hover | Sky/100 | Sky/900
+Surface/Information/Subtle/Active | Sky/200 | Sky/800
+Text/Neutral/Primary | Slate/900 | White
+Text/Neutral/Secondary | Slate/600 | Slate/300
+Text/Neutral/Subtle | Slate/500 | Slate/400
+Text/Neutral/Placeholder | Slate/400 | Slate/600
+Text/Neutral/Disabled | Slate/400 | Slate/600
+Text/Neutral/Inverse | White | Slate/900
+Text/Neutral/On-Color | White | White
+Text/Brand/Default | Blue/600 | Blue/400
+Text/Brand/Hover | Blue/500 | Blue/300
+Text/Brand/Active | Blue/700 | Blue/200
+Text/Danger/Default | Red/600 | Red/400
+Text/Danger/Hover | Red/500 | Red/300
+Text/Danger/Active | Red/700 | Red/200
+Text/Warning/Default | Amber/600 | Amber/400
+Text/Warning/Hover | Amber/500 | Amber/300
+Text/Warning/Active | Amber/700 | Amber/200
+Text/Success/Default | Green/600 | Green/400
+Text/Success/Hover | Green/500 | Green/300
+Text/Success/Active | Green/700 | Green/200
+Text/Information/Default | Sky/600 | Sky/400
+Text/Information/Hover | Sky/500 | Sky/300
+Text/Information/Active | Sky/700 | Sky/200
+Border/Base/Default | Slate/300 | Slate/700
+Border/Base/Subtle | Slate/200 | Slate/800
+Border/Base/Strong | Slate/400 | Slate/600
+Border/Base/Disabled | Slate/200 | Slate/700
+Border/Base/Focus | Blue/200 | Blue/700
+Border/Brand/Default | Blue/600 | Blue/500
+Border/Brand/Hover | Blue/500 | Blue/400
+Border/Brand/Active | Blue/700 | Blue/600
+Border/Danger/Default | Red/600 | Red/500
+Border/Danger/Hover | Red/500 | Red/400
+Border/Danger/Active | Red/700 | Red/600
+Border/Warning/Default | Amber/600 | Amber/500
+Border/Warning/Hover | Amber/500 | Amber/400
+Border/Warning/Active | Amber/700 | Amber/600
+Border/Success/Default | Green/600 | Green/500
+Border/Success/Hover | Green/500 | Green/400
+Border/Success/Active | Green/700 | Green/600
+Border/Information/Default | Sky/600 | Sky/500
+Border/Information/Hover | Sky/500 | Sky/400
+Border/Information/Active | Sky/700 | Sky/600
+Data Visualization/Categorical/01 | #597ef7 | #5273e0
+Data Visualization/Categorical/02 | #13c2c2 | #33bcb7
+Data Visualization/Categorical/03 | #9254de | #854eca
+Data Visualization/Categorical/04 | #52c41a | #6abe39
+Data Visualization/Categorical/05 | #f759ab | #e0529c
+Data Visualization/Categorical/06 | #fa8c16 | #e89a3c
+Data Visualization/Categorical/07 | #1677ff | #3c9ae8
+Data Visualization/Categorical/08 | #faad14 | #e8b339
+Data Visualization/Categorical/09 | Red/500 | Red/400
+Data Visualization/Categorical/10 | Slate/500 | Slate/400
+Data Visualization/Categorical/11 | #74c0fc | #4dabf7
+Data Visualization/Categorical/12 | #a9e34b | #94d82d
+Data Visualization/Categorical/13 | #ffa94d | #ff922b
+Data Visualization/Sequential/01 | #d6e4ff | #1d2a5d
+Data Visualization/Sequential/02 | #adc6ff | #263ea0
+Data Visualization/Sequential/03 | #85a5ff | #3e5fc7
+Data Visualization/Sequential/04 | #597ef7 | #5273e0
+Data Visualization/Sequential/05 | #2f54eb | #7f9ef3
+Data Visualization/Status/Success | Green/500 | Green/600
+Data Visualization/Status/Information | Sky/500 | Sky/600
+Data Visualization/Status/Warning | Amber/500 | Amber/600
+Data Visualization/Status/Error | Red/500 | Red/600
+Data Visualization/Status/Neutral | Slate/500 | Slate/400
+Overlay/Scrim | #00000073 | #00000073
+Overlay/Production deployed | #0e5f0a73 | #0e5f0a73
+Overlay/Propose Accepted | #0a435f73 | #0a435f73
+Overlay/Cloud deployed | #d9972673 | #d9972673
