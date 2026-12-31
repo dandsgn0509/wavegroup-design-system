@@ -3,5 +3,8 @@
   // "name" phải trùng tên dự án trên Cloudflare.
   "name": "wavegroup-design-system",
   "compatibility_date": "2026-12-01",
+  // Bật địa chỉ *.workers.dev, không tạo địa chỉ xem thử riêng cho từng bản
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": { "directory": "./dist" }
 }
