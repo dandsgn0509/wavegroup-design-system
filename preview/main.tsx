@@ -2,11 +2,10 @@ import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client';
 import { Drawer, type InputRef } from 'antd';
 import { ChevronLeft, ChevronRight, Menu, Moon, Search, Sun, X } from 'lucide-react';
-import { Button, IconButton, Modal, plainText, SearchInput, Table, WgProvider, type WgMode } from '@wavegroup/design-system';
+import { Button, IconButton, Logo, Modal, plainText, SearchInput, Table, WgProvider, type WgMode } from '@wavegroup/design-system';
 import '../src/styles.css';
 import './preview.css';
 import { Code } from './code';
-import { Logo } from './logo';
 import { GROUPS, PAGES, type Align, type Page, type Prop } from './pages';
 import { go, Link, Router, useRoute } from './router';
 import { Spec } from './spec';
@@ -15,13 +14,16 @@ const I = { size: 16, strokeWidth: 1.5 };
 const demos = import.meta.glob<{ default: ComponentType }>('./examples/*-*.tsx', { eager: true });
 const sources = import.meta.glob<string>('./examples/*.tsx', { eager: true, query: '?raw', import: 'default' });
 
+/** Ghép thêm các file mẫu mà ví dụ dùng chung, vd data.tsx */
+const withParts = (src: string) => [src, ...[...src.matchAll(/from '\.\/([\w-]+)'/g)].map(([, name]) => `// ${name}.tsx\n${sources[`./examples/${name}.tsx`].trim()}`)].join('\n\n');
+
 function Preview({ file, align = 'center' }: { file: string; align?: Align }) {
   const Demo = demos[`./examples/${file}.tsx`].default;
   const src = sources[`./examples/${file}.tsx`].trim();
   return (
     <div className="preview" data-example={file}>
       <div className={`preview__stage preview__stage--${align}`}><Demo /></div>
-      <Code collapsible code={src.includes("'./data'") ? `${src}\n\n// data.tsx\n${sources['./examples/data.tsx'].trim()}` : src} />
+      <Code collapsible code={withParts(src)} />
     </div>
   );
 }
@@ -44,7 +46,7 @@ function PageView({ page }: { page: Page }) {
   const prev = PAGES[at - 1];
   const next = PAGES[at + 1];
   return (
-    <article>
+    <article className="doc">
       {!page.wide && <div className="title">
         <h1>{page.title}</h1>
         <div>
@@ -81,7 +83,7 @@ function PageView({ page }: { page: Page }) {
 }
 
 const Nav = ({ slug, onPick }: { slug: string; onPick?: () => void }) => (
-  <nav aria-label="Danh mục">
+  <nav className="menu" aria-label="Danh mục">
     {GROUPS.map((g) => (
       <div key={g.title}>
         <span>{g.title}</span>
@@ -170,9 +172,9 @@ function Docs() {
   const group = GROUPS.find((g) => g.pages.includes(page))!.title;
   return (
     <WgProvider mode={mode}>
-      <header>
+      <header className="top">
         <IconButton className="only-narrow" appearance="ghost" intent="neutral" aria-label="Mở danh mục" icon={<Menu {...I} />} onClick={() => setMenu(true)} />
-        <Link to="gioi-thieu" className="brand"><Logo /></Link>
+        <Link to="gioi-thieu" className="brand"><Logo type="design-system" /></Link>
         <div className="tabs">
           {GROUPS.map((g) => <Link key={g.title} to={g.pages[0].slug} aria-current={g.title === group ? 'true' : undefined}>{g.title}</Link>)}
         </div>

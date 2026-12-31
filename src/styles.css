@@ -7,3 +7,9 @@
 @import './components/select.css';
 @import './components/table.css';
 @import './components/modal.css';
+@import './components/basic.css';
+@import './components/picker.css';
+@import './components/feedback.css';
+@import './components/layout.css';
+@import './components/chart.css';
+@import './components/resource.css';

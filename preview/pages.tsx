@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 import { Colors, Install, Spacing, Typography } from './foundations';
+import { Icons, Logos } from './brand';
+import { LAYOUT, MORE } from './pages-more';
 import { Overview } from './overview';
 
 export type Example = { id: string; title: string; note?: string; file: string; align?: Align };
-/** center: giữa khung · field: cột rộng 320 · full: tràn khung, dùng cho bảng */
-export type Align = 'center' | 'field' | 'full';
+/** center: giữa khung · field: cột rộng 320 · block: rộng hết khung, có lề · full: tràn khung, dùng cho bảng */
+export type Align = 'center' | 'field' | 'block' | 'full';
 export type Prop = [name: string, type: string, fallback: string, note: string];
 export type Page = {
   slug: string;
@@ -33,7 +35,7 @@ const SELECT: Prop[] = [
   ...FIELD,
 ];
 
-export const GROUPS: { title: string; pages: Page[] }[] = [
+const ALL: { title: string; pages: Page[] }[] = [
   {
     title: 'Bắt đầu',
     pages: [
@@ -47,6 +49,8 @@ export const GROUPS: { title: string; pages: Page[] }[] = [
       { slug: 'mau', title: 'Màu', desc: 'Toàn bộ biến màu: nền, chữ, viền, biểu đồ và dải màu gốc. Tự đổi theo nền sáng và nền tối.', body: <Colors />, sections: [{ id: 'surface', title: 'Surface' }, { id: 'text', title: 'Text' }, { id: 'border', title: 'Border' }, { id: 'khac', title: 'Biểu đồ và lớp phủ' }, { id: 'dai-mau', title: 'Dải màu gốc' }] },
       { slug: 'chu', title: 'Chữ', desc: 'Font Inter và toàn bộ kiểu chữ, từ tiêu đề lớn tới chú thích.', body: <Typography />, sections: [] },
       { slug: 'khoang-cach', title: 'Khoảng cách', desc: 'Khoảng cách, bo góc và bóng.', body: <Spacing />, sections: [{ id: 'spacing', title: 'Khoảng cách' }, { id: 'radius', title: 'Bo góc' }, { id: 'shadow', title: 'Bóng' }] },
+      { slug: 'logo', title: 'Logo và Favicon', desc: 'Logo Waves Group và bộ favicon của từng sản phẩm.', body: <Logos />, sections: [{ id: 'logo', title: 'Logo' }, { id: 'favicon', title: 'Favicon' }] },
+      { slug: 'icon', title: 'Icon', desc: 'Bộ icon Lucide dùng chung cho mọi sản phẩm WG. Tìm theo tên tiếng Anh, bấm để sao chép tên.', body: <Icons />, sections: [] },
     ],
   },
   {
@@ -220,5 +224,9 @@ export const GROUPS: { title: string; pages: Page[] }[] = [
       },
     ],
   },
+];
+export const GROUPS = [
+  ...ALL.map((g) => (g.title === 'Component' ? { ...g, pages: [...g.pages, ...MORE].sort((a, b) => a.title.localeCompare(b.title)) } : g)),
+  { title: 'Template', pages: [LAYOUT] },
 ];
 export const PAGES = GROUPS.flatMap((g) => g.pages);

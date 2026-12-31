@@ -114,10 +114,10 @@ for (const w of [1440, 390]) {
   for (const h of slugs) {
     await page.evaluate((x) => { location.hash = x; }, h); await page.waitForFunction((x) => document.querySelector(`.side a[href="${x}"][aria-current]`), h);
     eq(`${h} ở ${w}px không tràn ngang`, await page.evaluate(() => document.documentElement.scrollWidth), w);
-    if (['#/gioi-thieu', '#/button', '#/table', '#/mau', '#/input'].includes(h)) await shot(`${w}-${h.slice(2)}`);
+    if (['#/gioi-thieu', '#/button', '#/table', '#/mau', '#/input', '#/filter', '#/chart', '#/resource', '#/stepper', '#/kpi-card'].includes(h)) await shot(`${w}-${h.slice(2)}`);
   }
 }
-await page.getByLabel('Mở danh mục').click(); await page.waitForTimeout(400); await shot('390-menu'); await page.locator('.ant-drawer nav a', { hasText: 'Modal' }).click(); eq('menu hẹp mở trang', await title('Modal'), 'Modal');
+await page.getByLabel('Mở danh mục').click(); await page.waitForTimeout(400); await shot('390-menu'); await page.locator('.ant-drawer nav').getByRole('link', { name: 'Modal', exact: true }).click(); eq('menu hẹp mở trang', await title('Modal'), 'Modal');
 await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(400); await page.getByLabel('Chuyển sang nền tối').click(); await page.waitForTimeout(200); await shot('dark-modal');
 await page.locator('.toc a', { hasText: 'Thuộc tính' }).click(); await page.waitForTimeout(200); eq('mục lục cuộn tới nơi', await page.evaluate(() => scrollY > 300), true); await shot('dark-props');
 

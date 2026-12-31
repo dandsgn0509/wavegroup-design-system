@@ -1,13 +1,18 @@
 # Quy tắc khi dựng màn bằng repo này
-- Dùng component trong `src/index.ts` trước. Chưa có thì dùng component Ant Design bên trong `WgProvider`. Không tự vẽ lại Button, Input, Tag, Select, Table, Modal.
+- Dùng component trong `src/index.ts` trước. Chưa có thì dùng component Ant Design bên trong `WgProvider`. Không tự vẽ lại Button, Input, Tag, Select, Table, Modal, biểu đồ.
 - Màu, chữ, khoảng cách, bo góc lấy từ biến `--wg-*`. Không gõ mã màu hay px lẻ.
 - Thiếu token hoặc component thì báo lại, không tự thêm.
 - Icon: `lucide-react`, `size={16} strokeWidth={1.5}`.
 - Tag chỉ có cỡ default (28px) và input (24px), bề rộng theo nội dung.
 - Table: danh sách dùng `type="default"`, trong dashboard và modal dùng `type="dashboard"`. Cột rộng 160, 240, 320 hoặc để trống cho lấp đầy. Cột số dùng `kind: 'number'`. Một cột chỉ một kiểu trình bày.
 - Modal rộng 480 xác nhận, 640 form ngắn, 800 form vừa, 960 form dài hoặc chia sẻ, 1200 có bảng, 1440 drill-down. Xoá hoặc việc không lấy lại được thì dùng `ConfirmModal intent="danger"`.
+- Màn mới bắt đầu từ `AppShell` + `Toolbar`. Ô nhập trong form bọc bằng `FormField`.
+- Drawer rộng 480, 640 hoặc 800. Drill-down dùng `DrilldownModal`, chọn nhiều mục từ kho dùng `PickerModal`.
+- Bộ lọc chỉ đổi dữ liệu khi bấm Áp dụng. Chọn nhiều dòng thì hiện `BulkAction`.
+- Vừa bấm xong báo bằng `useMessage()`, việc chạy nền xong báo bằng `useNotification()`, vấn đề còn treo thì dùng `Alert`.
+- Biểu đồ lấy màu theo thứ tự `chartColor(1)`, `chartColor(2)`… Một thứ giữ một màu ở mọi biểu đồ. Từ 2 chuỗi trở lên phải có `legend`.
 - Danh sách chọn dài thì bật `searchable`.
 - Dữ liệu mẫu theo chủ đề âm nhạc. Chữ trên giao diện bằng tiếng Việt.
 - Hạn chế viền lồng viền: tách khối bằng một đường kẻ. Riêng dashboard dùng card bo góc.
-- Thêm hoặc đổi component thì cập nhật trang của nó trong `preview/pages.tsx` và `preview/examples/`.
+- Thêm hoặc đổi component thì cập nhật trang của nó trong `preview/pages.tsx` hoặc `preview/pages-more.tsx`, và `preview/examples/`.
 - Xong việc thì chạy `npm test`.

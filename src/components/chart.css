@@ -1,0 +1,88 @@
+.wg-legend { display: inline-flex; align-items: center; gap: 8px; font: var(--wg-font-body-medium); color: var(--wg-text-neutral-primary); }
+.wg-legend i { flex: none; width: 14px; height: 14px; border-radius: var(--wg-radius-small); }
+.wg-legend small { margin-inline-start: auto; font: var(--wg-font-caption-medium); color: var(--wg-text-neutral-secondary); white-space: nowrap; }
+
+.wg-chart-card { display: flex; flex-direction: column; gap: 16px; min-width: 0; color: var(--wg-text-neutral-primary); }
+.wg-chart-card--card { padding: 15px; border: 1px solid var(--wg-border-base-default); border-radius: var(--wg-radius-extra-large); background: var(--wg-surface-base-default); }
+.wg-chart-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.wg-chart-card__head strong { display: block; font: var(--wg-font-title-medium); }
+.wg-chart-card__head p { margin: 4px 0 0; font: var(--wg-font-body-medium); color: var(--wg-text-neutral-secondary); }
+.wg-chart-card__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
+
+.wg-kpi { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 120px; padding: 15px; border: 1px solid var(--wg-border-base-default); border-radius: var(--wg-radius-extra-large); background: var(--wg-surface-base-default); color: var(--wg-text-neutral-primary); }
+.wg-kpi__head { display: flex; align-items: center; gap: 8px; height: 18px; }
+.wg-kpi__head > i { width: 8px; height: 8px; border-radius: 50%; background: var(--wg-surface-danger-bold-default); }
+.wg-kpi__head :is(span, button) { flex: 1; min-width: 0; padding: 0; border: 0; background: none; font: var(--wg-font-label-medium); color: var(--wg-text-neutral-secondary); text-align: start; }
+.wg-kpi__head svg { position: relative; z-index: 1; flex: none; }
+.wg-kpi__head svg:last-child:not([class*='wg-icon']) { pointer-events: none; }
+.wg-kpi b { font: var(--wg-font-heading-medium); }
+.wg-kpi p { margin: 0; font: var(--wg-font-body-medium); color: var(--wg-text-neutral-secondary); }
+.wg-kpi--link:hover { background: var(--wg-surface-base-subtle); }
+.wg-kpi--link button { cursor: pointer; outline: 0; }
+.wg-kpi--link button::after { content: ''; position: absolute; inset: 0; border-radius: var(--wg-radius-extra-large); }
+.wg-kpi--link button:focus-visible::after { outline: 2px solid var(--wg-border-brand-default); outline-offset: 2px; }
+
+.wg-chart { position: relative; min-width: 0; font: var(--wg-font-body-medium); color: var(--wg-text-neutral-primary); }
+.wg-chart__data { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wg-plot { display: flex; gap: 8px; }
+.wg-plot__name { display: block; margin-bottom: 12px; font: var(--wg-font-caption-medium); color: var(--wg-text-neutral-secondary); }
+.wg-plot__y { position: relative; flex: none; text-align: end; font: var(--wg-font-caption-medium); font-variant-numeric: tabular-nums; color: var(--wg-text-neutral-secondary); }
+.wg-plot__y span:not(.wg-plot__size) { position: absolute; inset-inline-end: 0; transform: translateY(50%); white-space: nowrap; }
+.wg-plot__size { visibility: hidden; }
+.wg-plot__area { position: relative; flex: 1; min-width: 0; border-inline-start: 1px solid var(--wg-border-base-default); border-bottom: 1px solid var(--wg-border-base-default); }
+.wg-plot__area:focus-visible { outline: 2px solid var(--wg-border-brand-default); outline-offset: 2px; }
+.wg-plot__area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wg-plot__grid { position: absolute; inset-inline: 0; height: 1px; background: var(--wg-border-base-subtle); }
+.wg-plot__cross { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--wg-border-base-strong); }
+.wg-plot__dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 2px solid var(--wg-surface-base-default); border-radius: 50%; box-sizing: border-box; }
+.wg-plot__tip { position: absolute; bottom: calc(100% - 48px); z-index: 2; width: 200px; padding: 11px; border: 1px solid var(--wg-border-base-default); border-radius: var(--wg-radius-large); background: var(--wg-surface-base-default); box-shadow: var(--wg-shadow-md); transform: translateX(-50%); pointer-events: none; }
+.wg-plot__tip .wg-tooltip-data { width: auto; }
+.wg-plot__x { display: flex; gap: 8px; margin-top: 8px; font: var(--wg-font-caption-medium); color: var(--wg-text-neutral-secondary); }
+.wg-plot__x > div:last-child { position: relative; display: flex; flex: 1; gap: 8px; min-width: 0; padding: 0 8px; }
+.wg-plot__x > div:last-child span { flex: 1 1 0; min-width: 0; text-align: center; overflow-wrap: anywhere; }
+.wg-plot__x--line > div:last-child { height: 14px; padding: 0; }
+.wg-plot__x--line > div:last-child span { position: absolute; transform: translateX(-50%); white-space: nowrap; overflow-wrap: normal; }
+.wg-plot__x--line > div:last-child span:first-child { transform: none; }
+.wg-plot__columns { display: flex; align-items: flex-end; gap: 8px; padding: 0 8px; }
+.wg-plot__columns > div { position: relative; display: flex; flex: 1 1 0; align-items: flex-end; justify-content: center; min-width: 0; height: 100%; }
+.wg-plot__columns > div > div { position: relative; display: flex; flex-direction: column; gap: 2px; width: 100%; max-width: 58px; }
+.wg-plot__columns .is-stacked > div { max-width: 40px; }
+.wg-plot__columns > div > div > i { flex-basis: 0; min-height: 1px; }
+.wg-plot__columns > div > div > :is(i:first-child, span + i) { border-radius: 4px 4px 0 0; }
+.wg-plot__columns .is-stacked > div > :is(i:first-child, span + i) { border-radius: 8px 8px 0 0; }
+.wg-plot__columns span { position: absolute; bottom: calc(100% + 4px); inset-inline: -8px; text-align: center; font: var(--wg-font-caption-medium); color: var(--wg-text-neutral-secondary); }
+.wg-plot__columns > div:hover > div { filter: brightness(1.08); }
+
+.wg-bars { display: grid; grid-template-columns: fit-content(140px) minmax(0, 1fr); gap: 16px 12px; }
+.wg-bars__row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; gap: 0 12px; }
+.wg-bars__row > div { display: flex; align-items: center; gap: 4px; padding-inline-end: 64px; }
+.wg-bars__row > div > div { display: flex; flex: none; gap: 2px; height: 30px; overflow: hidden; border-radius: 0 4px 4px 0; }
+.wg-bars__row i { flex-basis: 0; }
+.wg-bars b { font-weight: 400; white-space: nowrap; }
+.wg-bars--diverging { grid-template-columns: fit-content(140px) minmax(0, 1fr) minmax(0, 1fr); gap: 16px 2px; }
+.wg-bars--diverging .wg-bars__row { gap: 0 2px; }
+.wg-bars--diverging .wg-bars__row > span { padding-inline-end: 10px; }
+.wg-bars--diverging .wg-bars__row > div { padding: 0; }
+.wg-bars--diverging i { flex: none; height: 28px; }
+.wg-bars--diverging .is-left { justify-content: flex-end; }
+.wg-bars--diverging .is-left i { border-radius: 8px 0 0 8px; }
+.wg-bars--diverging .is-right { flex-direction: row-reverse; justify-content: flex-end; }
+.wg-bars--diverging .is-right i { border-radius: 0 8px 8px 0; }
+
+.wg-share { display: grid; gap: 16px; }
+.wg-share--grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 24px; }
+.wg-donut { display: grid; gap: 24px; padding-top: 12px; }
+.wg-donut > div:first-child { position: relative; width: 240px; max-width: 100%; margin: 0 auto; }
+.wg-donut svg { display: block; width: 100%; }
+.wg-donut p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; pointer-events: none; }
+.wg-donut p b { font: var(--wg-font-heading-medium); }
+.wg-segment-bar { display: grid; gap: 24px; }
+.wg-segment-bar > div:first-child { display: flex; gap: 2px; height: 44px; }
+.wg-segment-bar > div:first-child i { flex-basis: 0; min-width: 4px; border-radius: var(--wg-radius-small); }
+.wg-rating { display: flex; gap: 24px; }
+.wg-rating p { margin: 0; font: var(--wg-font-title-medium); }
+.wg-rating p b { display: block; font: var(--wg-font-heading-medium); }
+.wg-rating dl { display: grid; flex: 1; gap: 16px; margin: 0; }
+.wg-rating dl div { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.wg-rating dd { margin: 0; }
+.wg-rating dl i { grid-column: 1 / -1; height: 8px; border-radius: 8px; background: linear-gradient(var(--wg-data-visualization-categorical-01) 0 0) 0 / var(--part) 100% no-repeat var(--wg-data-visualization-sequential-01); }

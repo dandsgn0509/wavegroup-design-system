@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import { Table as AntTable, type TableProps as AntTableProps } from 'antd';
 import type { ColumnType } from 'antd/es/table';
 import { ChevronDown, ChevronsUpDown, ChevronUp } from 'lucide-react';
@@ -22,13 +22,17 @@ export type TableProps<T> = Omit<AntTableProps<T>, 'columns' | 'pagination' | 's
   /** default: danh sách. dashboard: bảng trong dashboard và modal, đầu bảng không nền */
   type?: 'default' | 'dashboard';
   pagination?: false | TablePagination;
+  /** Bấm cả dòng, vd chọn mục ở cột trái của modal drill-down */
+  onRowClick?: (row: T) => void;
+  /** Dòng đang được chọn bằng cách bấm */
+  activeRowKey?: string | number;
 };
 
 const I = { size: 16, strokeWidth: 1.5, 'aria-hidden': true } as const;
 const sortIcon: ColumnType['sortIcon'] = ({ sortOrder }) =>
   sortOrder === 'ascend' ? <ChevronUp {...I} /> : sortOrder === 'descend' ? <ChevronDown {...I} /> : <ChevronsUpDown {...I} />;
 
-export function Table<T extends object>({ columns, type = 'default', pagination = {}, rowSelection, className, onChange, dataSource, ...rest }: TableProps<T>) {
+export function Table<T extends object>({ columns, type = 'default', pagination = {}, rowSelection, className, onChange, dataSource, onRowClick, activeRowKey, ...rest }: TableProps<T>) {
   const p = pagination || {};
   const [page, setPage] = useState(p.current ?? 1);
   const [size, setSize] = useState(p.pageSize ?? p.defaultPageSize ?? 10);
@@ -38,10 +42,19 @@ export function Table<T extends object>({ columns, type = 'default', pagination 
   const total = p.total ?? filtered ?? dataSource?.length ?? 0;
   const current = Math.min(p.current ?? page, Math.max(1, Math.ceil(total / pageSize)));
 
+  const keyOf = (row: T) => (typeof rest.rowKey === 'function' ? rest.rowKey(row) : row[(rest.rowKey ?? 'key') as keyof T]);
+
   return (
     <div className={['wg-table', `wg-table--${type}`, className].filter(Boolean).join(' ')}>
       <AntTable<T>
         showSorterTooltip={false}
+        {...(onRowClick && {
+          onRow: (row: T) => ({
+            onClick: () => onRowClick(row), tabIndex: 0,
+            onKeyDown: (e: KeyboardEvent) => { if (e.key === 'Enter' && e.target === e.currentTarget) onRowClick(row); },
+          }),
+          rowClassName: (row: T) => `is-clickable${keyOf(row) === activeRowKey ? ' ant-table-row-selected' : ''}`,
+        })}
         {...rest}
         dataSource={dataSource}
         columns={columns.map(({ kind, ...c }) => ({

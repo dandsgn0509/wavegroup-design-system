@@ -1,6 +1,7 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { ConfigProvider } from 'antd';
 import viVN from 'antd/locale/vi_VN';
+import { FeedbackProvider } from '../components/Feedback';
 import { createWgTheme, type WgMode } from './theme';
 
 /** Bọc ngoài cùng ứng dụng, một lần duy nhất. */
@@ -12,7 +13,7 @@ export function WgProvider({ mode = 'light', children }: { mode?: WgMode; childr
   }, [mode]);
   return (
     <ConfigProvider theme={theme} locale={viVN} wave={{ disabled: true }}>
-      {children}
+      <FeedbackProvider>{children}</FeedbackProvider>
     </ConfigProvider>
   );
 }

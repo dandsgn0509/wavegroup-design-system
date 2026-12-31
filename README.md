@@ -2,15 +2,15 @@
 
 Token và component trên **Ant Design 5**, lấy từ file Figma "Design System Wavegroup" (`MVK0DkkD5fTtJnCPf2PyWb`) ngày 30 và 31/12/2026.
 
-| Đã có | Chưa có |
+| Nhóm | Component |
 |---|---|
-| Màu Light và Dark, chữ, khoảng cách, bo góc, bóng | Input Range, Form Field |
-| Button, IconButton | Dropdown Menu dạng lệnh, Drawer, Tab, Sidebar… |
-| Input, SearchInput, PasswordInput, TextArea | |
-| Tag, AddTag, Checkbox | Modal Drill-down, Modal Picker |
-| Select, MultiSelect (có tìm kiếm không dấu) | Cell dựng sẵn: người dùng, kênh, video |
-| Table, Pagination | |
-| Modal, ConfirmModal | |
+| Nền tảng | Màu Light và Dark, chữ, khoảng cách, bo góc, bóng, Logo, favicon từng sản phẩm |
+| Atomic | Button, IconButton, Input, SearchInput, PasswordInput, TextArea, InputRange, FormField, Checkbox, Radio, Switch, Tag, AddTag, Tabs, Tooltip |
+| Molecule | Select, MultiSelect, DropdownMenu, DatePicker, DateRangePicker, TimePicker, TimeRangePicker, Segmented, Breadcrumb, Pagination, Stepper, RunSteps, Upload, Alert, Message, Notification |
+| Organism | Table, Filter, BulkAction, Modal, ConfirmModal, DrilldownModal, PickerModal, Drawer, Sidebar, Resource, KpiCard, Chart |
+| Template | AppShell, Toolbar |
+
+Chưa có: cell dựng sẵn cho người dùng, kênh, video; sidebar thu gọn. Không làm các mẫu Figma ghi "sắp bỏ" (nút Upload, Segmented-Group).
 
 ## Chạy
 ```bash
@@ -51,16 +51,23 @@ Gói xuất thẳng mã TypeScript, ứng dụng cần công cụ build đọc �
 ## Sửa token
 1. Sửa file trong `tokens/`.
 2. Chạy `npm run tokens`. `src/tokens/*` là file tự sinh, không sửa tay.
-3. Đổi thông số component thì sửa cả `tests/figma-spec.json` hoặc `tests/figma-spec-2.mjs`.
+3. Đổi thông số component thì sửa cả file đo tương ứng trong `tests/`.
 
 ## Trang tài liệu
-Nằm trong `preview/`. Thêm component thì khai báo trang trong `preview/pages.tsx`, mỗi ví dụ là một file trong `preview/examples/`. Code hiện trên trang lấy thẳng từ file đó nên luôn khớp với phần xem trước.
+Nằm trong `preview/`. Thêm component thì khai báo trang trong `preview/pages.tsx` hoặc `preview/pages-more.tsx`, mỗi ví dụ là một file trong `preview/examples/`. Code hiện trên trang lấy thẳng từ file đó nên luôn khớp với phần xem trước.
 
 ## Khác Figma
 - **Focus**: component Figma chưa vẽ trạng thái này. Đạt duyệt 31/12: ô nhập dùng viền `Border/Brand/Default`, nút dùng viền ngoài 2px khi dùng bàn phím.
 - **Nút chuyển trang, dòng Select khi rê chuột**: dùng `Surface/Base/Hover`; dòng đã chọn dùng `Surface/Base/Subtle`.
 - **Cột đang sắp xếp**: icon đổi thành một mũi tên màu `Text/Brand/Default`, Figma chỉ vẽ lúc chưa sắp xếp.
 - **MultiSelect bị khóa mà đã có giá trị**: Figma chưa vẽ, code giữ tag và bỏ nút ×.
-- **Màn hẹp**: Modal co theo màn, Phân trang xuống dòng, Table cuộn ngang khi có `scroll`.
+- **Màn hẹp**: Stepper chỉ hiện tên bước đang làm, Modal co theo màn, Phân trang xuống dòng, Table cuộn ngang khi có `scroll`.
 - **Tag cỡ Input ở nền tối**: Figma chỉ có Light, code dùng Slate Dark.
 - **Search Input cỡ Small (cũ)**: không đưa vào vì sắp bỏ.
+- **Thứ tự màu biểu đồ**: Figma dùng 01, 04, 06, 03. Xanh lá 04 cạnh cam 06 gần như trùng màu với người mù màu đỏ lục, nên code lấy 01, 02, 03, 04. Truyền `color` để đổi.
+- **Lưới biểu đồ**: thêm đường kẻ ngang mảnh để dễ đọc số, và bảng số liệu ẩn cho trình đọc màn hình.
+- **Bóng của lịch**: Figma dùng một style ngoài bộ token, code dùng `shadow-lg`.
+- **Chọn năm**: hiện một thập kỷ (2020 đến 2029) theo Ant Design, Figma vẽ 2020 đến 2031.
+- **Chọn nhanh khoảng ngày**: chưa tô mục đang chọn.
+- **Khoảng số trong Filter**: dùng InputRange có gạch ngang, Figma vẽ mũi tên.
+- Các component thêm ngày 31/12 mới đo kích thước ở nền sáng. Nền tối chỉ xem bằng mắt.

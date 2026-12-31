@@ -1,0 +1,67 @@
+.wg-wave { display: flex; align-items: center; gap: 1px; height: 100%; min-width: 0; }
+.wg-wave i { flex: 1 1 2px; max-width: 2px; min-width: 1px; border-radius: 1px; background: currentColor; }
+.wg-wave .is-played { background: var(--wg-surface-primary-bold-default); }
+
+/* Resource Card */
+.wg-res { display: grid; gap: 8px; min-width: 0; color: var(--wg-text-neutral-primary); max-width: none; margin: 0; }
+.wg-res__thumb { position: relative; height: 150px; overflow: hidden; border-radius: var(--wg-radius-large); background: var(--wg-surface-base-subtle); }
+.wg-res--music .wg-res__thumb { background: var(--wg-slate-900); }
+.wg-res__thumb > img, .wg-tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wg-res.is-selected .wg-res__thumb::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--wg-border-brand-default); border-radius: inherit; pointer-events: none; }
+.wg-res__open { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; }
+.wg-res__note { position: absolute; top: 40px; left: calc(50% - 16px); color: var(--wg-slate-500); }
+.wg-res__top { position: absolute; top: 8px; inset-inline: 8px; display: flex; align-items: flex-start; gap: 8px; pointer-events: none; }
+.wg-res__top > *, .wg-tile__top button { pointer-events: auto; }
+.wg-res__top > .wg-res__btn { margin-inline-start: auto; }
+.wg-res__check { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: var(--wg-radius-medium); background: var(--wg-surface-base-default); }
+.wg-res:not(.is-selected, :hover, :focus-within) :is(.wg-res__check, .wg-res__top > .wg-res__btn:not(.ant-dropdown-open)) { display: none; }
+.wg-res__btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--wg-border-base-default); border-radius: var(--wg-radius-large); background: var(--wg-surface-base-default); color: var(--wg-text-neutral-primary); cursor: pointer; }
+.wg-res__btn:hover { background: var(--wg-surface-base-hover); }
+.wg-res__btn--danger { border-color: var(--wg-border-danger-default); color: var(--wg-text-danger-default); }
+.wg-res__bottom { position: absolute; inset: auto 8px 8px; display: flex; justify-content: space-between; pointer-events: none; }
+.wg-res__badge { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: var(--wg-radius-small); background: var(--wg-overlay-scrim); font: var(--wg-font-caption-medium); color: var(--wg-text-neutral-on-color); }
+.wg-res__play { position: absolute; top: calc(50% - 18px); left: calc(50% - 18px); display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--wg-overlay-scrim); color: var(--wg-text-neutral-on-color); pointer-events: none; }
+.wg-res__player { position: absolute; inset: auto 8px 8px; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: var(--wg-radius-medium); background: var(--wg-overlay-scrim); color: var(--wg-text-neutral-on-color); pointer-events: none; }
+.wg-res__player .wg-wave { flex: 1; height: 16px; }
+.wg-res__player small { font: var(--wg-font-caption-medium); }
+.wg-res__info { display: grid; gap: 4px; min-width: 0; font: var(--wg-font-body-medium); }
+.wg-res__info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--wg-font-label-large); }
+.wg-res__info :is(p, button) { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--wg-text-neutral-subtle); }
+.wg-res__info svg { flex: none; }
+.wg-res__info p span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wg-res__info button { justify-self: start; color: var(--wg-text-brand-default); cursor: pointer; }
+.wg-res__info button:hover { color: var(--wg-text-brand-hover); }
+:is(.wg-res, .wg-tile, .wg-music, .wg-video) button:focus-visible { outline: 2px solid var(--wg-border-brand-default); outline-offset: -2px; }
+
+/* Ô trong lưới chọn */
+.wg-tile { position: relative; aspect-ratio: 292 / 176; overflow: hidden; border-radius: var(--wg-radius-large); background: var(--wg-surface-base-subtle); }
+.wg-tile__top { position: absolute; inset: 8px 8px auto; z-index: 1; display: flex; justify-content: space-between; pointer-events: none; }
+.wg-tile__top span { display: flex; gap: 8px; }
+.wg-tile__top i { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--wg-radius-large); background: var(--wg-overlay-scrim); color: var(--wg-text-neutral-on-color); }
+.wg-tile strong { position: absolute; inset: auto 0 0; padding: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--wg-overlay-scrim); font: var(--wg-font-label-medium); color: var(--wg-text-neutral-on-color); }
+.wg-tile__hover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--wg-overlay-scrim); opacity: 0; }
+.wg-tile:is(:hover, :focus-within) .wg-tile__hover { opacity: 1; }
+.wg-tile:is(:hover, :focus-within) strong { background: none; }
+
+/* Dòng nhạc */
+.wg-music { display: flex; align-items: center; gap: 16px; min-width: 0; min-height: 38px; color: var(--wg-text-neutral-primary); }
+.wg-music button { display: inline-flex; flex: none; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.wg-music__pick:hover { color: var(--wg-text-brand-default); }
+.wg-music .wg-music__play { width: 36px; height: 36px; border-radius: var(--wg-radius-large); background: var(--wg-surface-base-subtle); }
+.wg-music .wg-music__play:hover { background: var(--wg-surface-base-hover); }
+.wg-music > div:not(.wg-music__wave) { display: grid; flex: 1 1 160px; gap: 2px; min-width: 0; }
+.wg-music strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--wg-font-label-medium); }
+.wg-music small { font: var(--wg-font-caption-medium); color: var(--wg-text-neutral-secondary); white-space: nowrap; }
+.wg-music__wave { display: flex; flex: 2 1 200px; align-items: center; gap: 8px; min-width: 0; height: 36px; color: var(--wg-text-neutral-placeholder); }
+.wg-music__wave .wg-wave { flex: 1; overflow: hidden; }
+
+/* Video player */
+.wg-video { position: relative; overflow: hidden; border-radius: var(--wg-radius-extra-large); background: var(--wg-slate-950); }
+.wg-video video { display: block; width: 100%; max-height: 100%; cursor: pointer; }
+.wg-video > div { position: absolute; inset: auto 0 0; background: var(--wg-overlay-scrim); color: var(--wg-text-neutral-on-color); }
+.wg-video input { display: block; width: 100%; height: 4px; margin: 0; appearance: none; background: linear-gradient(var(--wg-text-neutral-on-color) 0 0) no-repeat var(--wg-slate-500); cursor: pointer; }
+.wg-video input::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--wg-text-neutral-on-color); }
+.wg-video input:focus-visible { outline: 2px solid var(--wg-border-brand-hover); }
+.wg-video p { display: flex; align-items: center; gap: 16px; margin: 0; padding: 12px 24px; font: var(--wg-font-body-medium); }
+.wg-video p button { display: inline-flex; padding: 2px; border: 0; background: none; color: inherit; cursor: pointer; }
+.wg-video p button:last-child { margin-inline-start: auto; }

@@ -20,3 +20,5 @@
 .wg-pagination__nav button:active { background: var(--wg-surface-base-active); }
 .wg-pagination__nav button:disabled { cursor: not-allowed; color: var(--wg-text-neutral-disabled); background: var(--wg-surface-base-disabled); border-color: var(--wg-border-base-disabled); }
 .wg-pagination__nav button:focus-visible { outline: 2px solid var(--wg-border-brand-default); outline-offset: 2px; }
+.wg-table .is-clickable { cursor: pointer; }
+.wg-table .is-clickable:focus-visible { outline: 2px solid var(--wg-border-brand-default); outline-offset: -2px; }
