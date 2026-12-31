@@ -105,7 +105,7 @@ await on('message', async () => {
   await ex('message-intent').getByRole('button', { name: 'Đang chạy' }).click(); await page.locator('.wg-message', { hasText: 'Đã tải lên' }).waitFor(); await wait(400); eq('tải xong thì đóng loading', await page.locator('.wg-message', { hasText: 'Đang tải' }).count(), 0);
 });
 await on('notification', async () => {
-  await ex('notification-demo').getByRole('button').click(); const n = page.locator('.ant-notification .wg-notification'); await n.waitFor(); await wait(); const g = await read(n); near('notification rộng', g.w, 384); near('notification cao', g.h, 126); eq('ở góc phải', 1600 - g.right <= 24 && g.y <= 80, true); await shot('notification');
+  await ex('notification-demo').getByRole('button').click(); const n = page.locator('.ant-notification .wg-notification'); await n.waitFor(); await wait(); const g = await read(n); near('notification rộng', g.w, 384); near('notification cao', g.h, 126); eq('bóng notification bật lên', await page.locator('.ant-notification-notice-wrapper').first().evaluate((el) => `${getComputedStyle(el).boxShadow} ${getComputedStyle(el).overflow}`), 'rgba(0, 0, 0, 0.1) 0px 2px 4px -2px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px visible'); eq('ở góc phải', 1600 - g.right <= 24 && g.y <= 80, true); await shot('notification');
   await n.getByLabel('Đóng').click(); await n.waitFor({ state: 'detached' }); ok++;
 });
 await on('stepper', async () => {

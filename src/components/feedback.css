@@ -36,7 +36,9 @@
 .wg-notification footer { grid-column: 1 / -1; display: flex; justify-content: flex-end; margin: 0; padding-top: 8px; }
 .wg-notification-notice:not(#_) { width: 384px; padding: 0; border-radius: var(--wg-radius-large); background: none; box-shadow: none; }
 .wg-notification-notice:not(#_) .ant-notification-notice-message { margin: 0; padding: 0; }
-.ant-notification-notice-wrapper:has(.wg-notification-notice):not(#_) { background: none; box-shadow: none; }
+/* Bản bật lên: lớp bọc ngoài mang nền và bóng, vì lớp trong của Ant Design cắt mất bóng; khi xếp chồng cũng đúng */
+.ant-notification-notice-wrapper:has(.wg-notification-notice):not(#_) { border-radius: var(--wg-radius-large); background: var(--wg-surface-base-elevated); box-shadow: var(--wg-shadow-md); }
+.wg-notification-notice .wg-notification { background: none; box-shadow: none; }
 
 /* Stepper */
 .wg-stepper, .wg-run { display: flex; margin: 0; padding: 0; list-style: none; }
