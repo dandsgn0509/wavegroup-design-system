@@ -112,7 +112,7 @@ export function MusicRow({ name, duration, bpm, size, src, peaks, selected, onTo
   return (
     <div className="wg-music">
       <button type="button" className="wg-music__pick" aria-label={selected ? `Bỏ ${name}` : `Thêm ${name}`} onClick={onToggle}>{selected ? <CircleMinus {...I} /> : <CirclePlus {...I} />}</button>
-      {!selected && src && <button type="button" className="wg-music__play" aria-label={on ? `Dừng ${name}` : `Nghe ${name}`} onClick={() => (on ? audio.current?.pause() : void audio.current?.play())}>{on ? <Pause {...I} /> : <Play {...I} />}</button>}
+      {!selected && src && <button type="button" className="wg-music__play" aria-label={on ? `Dừng ${name}` : `Nghe ${name}`} onClick={() => (on ? audio.current?.pause() : audio.current?.play().catch(() => {}))}>{on ? <Pause {...I} /> : <Play {...I} />}</button>}
       <div><strong title={name}>{name}</strong><small>{[clock(duration), bpm && `${bpm} BPM`, size].filter(Boolean).join(' | ')}</small></div>
       {!selected && <div className="wg-music__wave"><small>{clock(at)}</small><Waveform peaks={peaks ?? fakePeaks(name, 96)} progress={at / duration} /><small>{clock(duration)}</small></div>}
       {src && <audio ref={audio} src={src} preload="none" onPlay={(e) => { solo(e.currentTarget); setOn(true); }} onPause={() => setOn(false)} onTimeUpdate={(e) => setAt(e.currentTarget.currentTime)} onEnded={() => { setOn(false); setAt(0); }} />}
@@ -126,7 +126,7 @@ export function VideoPlayer({ src, poster, title }: VideoPlayerProps) {
   const video = useRef<HTMLVideoElement>(null);
   const [s, set] = useState({ on: false, at: 0, all: 0, muted: false });
   useEffect(() => { set({ on: false, at: 0, all: 0, muted: false }); }, [src]);
-  const toggle = () => (video.current?.paused ? void video.current.play() : video.current?.pause());
+  const toggle = () => (video.current?.paused ? void video.current.play().catch(() => {}) : video.current?.pause());
   const sync = () => { const v = video.current; if (v) set({ on: !v.paused, at: v.currentTime, all: Number.isFinite(v.duration) ? v.duration : 0, muted: v.muted }); };
   return (
     <div ref={box} className="wg-video" role="group" aria-label={title}>

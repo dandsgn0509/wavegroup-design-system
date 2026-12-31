@@ -75,7 +75,7 @@ await on('date-picker', async () => {
   await ex('date-picker-demo').locator('input').click(); await pop().waitFor(); await wait();
   let g = await read(pop().locator('.ant-picker-panel-container')); near('bảng ngày rộng', g.w, 250); near('bảng ngày cao', g.h, 280); eq('bảng ngày khung', `${g.r} ${g.bg}`, '12px ffffff'); await shot('date');
   const d = await read(pop().locator('.ant-picker-cell-in-view .ant-picker-cell-inner')); eq('ô ngày cỡ', `${size(d)} ${d.r}`, '32x32 6px'); eq('tuần bắt đầu thứ hai', await pop().locator('thead th').first().textContent(), 'T2');
-  await pop().locator('.ant-picker-cell-in-view').nth(14).click(); eq('chọn ngày', (await ex('date-picker-demo').locator('input').inputValue()).slice(0, 3), '15/');
+  await pop().locator('.ant-picker-cell-in-view').nth(14).click(); await wait(300); eq('chọn ngày', (await ex('date-picker-demo').locator('input').inputValue()).slice(0, 3), '15/');
   const r = ex('date-picker-range').locator('input'); await r.first().click(); await pop().waitFor(); await wait(); g = await read(pop().locator('.ant-picker-panel-container')); near('bảng khoảng rộng', g.w, 643); near('bảng khoảng cao', g.h, 280); near('bảng khoảng cách ô', g.y - (await read(ex('date-picker-range').locator('.wg-picker'))).bottom, 4); await shot('range');
   await pop().getByText('7 ngày', { exact: false }).first().click(); await wait(); eq('chọn nhanh', (await r.first().inputValue()) !== '' && (await r.last().inputValue()) !== '', true);
   await ex('date-picker-type').getByLabel('Tháng').click(); await pop().waitFor(); await wait(); g = await read(pop().locator('.ant-picker-panel-container')); near('bảng tháng rộng', g.w, 250); near('bảng tháng cao', g.h, 258); await shot('month');
