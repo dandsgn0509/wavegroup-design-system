@@ -8,7 +8,7 @@ const H2 = ({ id, children }: { id: string; children: ReactNode }) => <h2 id={id
 export const Install = () => (
   <>
     <H2 id="cai-goi">Cài gói</H2>
-    <p>Gói chưa phát hành lên npm, cài thẳng từ repo GitHub. Máy cài cần có quyền đọc repo.</p>
+    <p>Gói chưa phát hành lên npm, cài thẳng từ repo GitHub.</p>
     <Code code="npm install github:dandsgn0509/wavegroup-design-system antd@5 react react-dom" />
     <p>Gói xuất thẳng mã TypeScript nên ứng dụng cần công cụ build đọc được TS, như Vite hoặc Next.js với <code>transpilePackages</code>.</p>
     <H2 id="boc-ung-dung">Bọc ứng dụng</H2>
