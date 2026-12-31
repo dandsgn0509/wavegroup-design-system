@@ -4,10 +4,10 @@
 - Thiếu token hoặc component thì báo lại, không tự thêm.
 - Icon: `lucide-react`, `size={16} strokeWidth={1.5}`.
 - Tag chỉ có cỡ default (28px) và input (24px), bề rộng theo nội dung.
-- Table: danh sách dùng `type="default"`, trong dashboard và modal dùng `type="dashboard"`. Cột rộng 160, 240, 320 hoặc để trống cho lấp đầy. Cột số dùng `kind: 'number'`. Một cột chỉ một kiểu trình bày.
+- Table: danh sách dùng `type="default"`, trong dashboard và modal dùng `type="dashboard"`. Cột rộng 160, 240, 320 hoặc để trống cho lấp đầy. Cột số dùng `kind: 'number'`. Cột số trong dashboard và modal đều sắp xếp được. Một cột chỉ một kiểu trình bày.
 - Modal rộng 480 xác nhận, 640 form ngắn, 800 form vừa, 960 form dài hoặc chia sẻ, 1200 có bảng, 1440 drill-down. Xoá hoặc việc không lấy lại được thì dùng `ConfirmModal intent="danger"`.
 - Màn mới bắt đầu từ `AppShell` + `Toolbar`. Ô nhập trong form bọc bằng `FormField`.
-- Drawer rộng 480, 640 hoặc 800. Drill-down dùng `DrilldownModal`, chọn nhiều mục từ kho dùng `PickerModal`.
+- Drawer rộng 480, 640 hoặc 800. Drill-down dùng `DrilldownModal`, không có ô chọn ngày (khoảng ngày theo dashboard, ghi ở mô tả), chọn nhiều mục từ kho dùng `PickerModal`.
 - Bộ lọc chỉ đổi dữ liệu khi bấm Áp dụng. Chọn nhiều dòng thì hiện `BulkAction`.
 - Vừa bấm xong báo bằng `useMessage()`, việc chạy nền xong báo bằng `useNotification()`, vấn đề còn treo thì dùng `Alert`.
 - Biểu đồ lấy màu theo thứ tự `chartColor(1)`, `chartColor(2)`… Một thứ giữ một màu ở mọi biểu đồ. Từ 2 chuỗi trở lên phải có `legend`.

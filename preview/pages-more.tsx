@@ -214,7 +214,7 @@ export const MORE: Page[] = [
     slug: 'modal-drill-down', title: 'Modal Drill-down', desc: 'Modal 1440 xem chi tiết một con số trong dashboard: chọn một dòng bên trái, bảng bên phải đổi theo.', demo: 'modal-drilldown-demo',
     usage: use('DrilldownModal', "<DrilldownModal\n  open={open} onClose={close} title=\"Kênh theo doanh thu\"\n  list={{ title: 'Dự án (3)', children: <Table type=\"dashboard\" /> }}\n  detail={{ title: 'Kênh (5)', children: <Table type=\"dashboard\" /> }}\n/>"),
     props: [
-      { name: 'DrilldownModal', rows: [...OPEN, ['description', 'ReactNode', '-', 'Dòng phụ dưới tiêu đề.'], ['updatedAt', 'ReactNode', '-', 'Thời điểm cập nhật số liệu.'], ['toolbar', 'ReactNode', '-', 'Ô chọn ngày, bộ lọc.'], ['list', 'DrilldownColumn', '-', 'Cột trái. Bỏ trống thì chỉ có một bảng.'], ['detail', 'DrilldownColumn', '-', 'Cột phải.']] },
+      { name: 'DrilldownModal', rows: [...OPEN, ['description', 'ReactNode', '-', 'Dòng phụ dưới tiêu đề.'], ['updatedAt', 'ReactNode', '-', 'Thời điểm cập nhật số liệu.'], ['toolbar', 'ReactNode', '-', 'Nút phụ ở góc phải, ví dụ Bộ lọc. Không đặt ô chọn ngày, khoảng ngày theo dashboard.'], ['list', 'DrilldownColumn', '-', 'Cột trái. Bỏ trống thì chỉ có một bảng.'], ['detail', 'DrilldownColumn', '-', 'Cột phải.']] },
       { name: 'DrilldownColumn', rows: [['title', 'ReactNode', '-', 'Tên cột.'], ['search', '{ value, onChange, placeholder }', '-', 'Ô tìm ở đầu cột.'], ['children', 'ReactNode', '-', 'Bảng.']] },
     ],
   },

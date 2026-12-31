@@ -15,7 +15,7 @@ export type DrilldownColumn = {
 export type DrilldownModalProps = Pick<ModalProps, 'open' | 'onClose' | 'title' | 'description' | 'afterClose'> & {
   /** Dòng ghi thời điểm cập nhật số liệu */
   updatedAt?: ReactNode;
-  /** Ô chọn ngày, bộ lọc ở góc phải */
+  /** Nút phụ ở góc phải, vd Bộ lọc. Không đặt ô chọn ngày, khoảng ngày theo dashboard */
   toolbar?: ReactNode;
   /** Cột trái: chọn một dòng thì bảng bên phải đổi theo. Bỏ trống thì chỉ có một bảng */
   list?: DrilldownColumn;

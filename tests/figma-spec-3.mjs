@@ -131,7 +131,7 @@ await on('filter', async () => {
   await s.getByText('Xóa tất cả').click(); eq('xóa hết', await s.count(), 0);
 });
 await on('modal-drill-down', async () => {
-  await ex('modal-drilldown-demo').getByRole('button').click(); const m = page.locator('.ant-modal-content'); await m.waitFor(); await wait(300); const g = await read(m); eq('drill-down cỡ', size(g), '1440x864'); await shot('drill');
+  await ex('modal-drilldown-demo').getByRole('button').click(); const m = page.locator('.ant-modal-content'); await m.waitFor(); await wait(300); const g = await read(m); eq('drill-down rộng', g.w, 1440); eq('drill-down khung bảng cao', (await read(m.locator('.wg-drill'))).h, 722); eq('drill-down không có lọc ngày', await m.locator('.wg-picker').count(), 0); await shot('drill');
   await m.getByText('Nhạc ngủ').click(); await m.getByText('Kênh (4)').waitFor(); ok++; const f = m.getByPlaceholder('Tìm kênh'); await f.fill('xyz'); await m.getByText('Kênh (0)').waitFor(); ok++; await f.fill('');
   await page.keyboard.press('Escape'); await wait(300); eq('Esc đóng', await m.isVisible(), false);
 });

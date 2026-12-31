@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, DateRangePicker, DrilldownModal, lastDays, Table, type TableColumn } from '@wavegroup/design-system';
+import { Button, DrilldownModal, Table, type TableColumn } from '@wavegroup/design-system';
 import { channels, type Channel } from './data';
 
 const money = (n: number) => `$${n.toLocaleString('vi-VN')}`;
@@ -12,7 +12,7 @@ const total = (list: Channel[]) => list.reduce((sum, c) => sum + c.views, 0);
 const channelColumns: TableColumn<Channel>[] = [
   { title: 'Kênh', dataIndex: 'name' },
   { title: 'Lượt xem', dataIndex: 'views', width: 160, kind: 'number', render: (n: number) => n.toLocaleString('vi-VN'), sorter: (a, b) => a.views - b.views },
-  { title: 'Doanh thu', key: 'revenue', width: 160, kind: 'number', render: (_, c) => money(Math.round(c.views / 300)) },
+  { title: 'Doanh thu', key: 'revenue', width: 160, kind: 'number', render: (_, c) => money(Math.round(c.views / 300)), sorter: (a, b) => a.views - b.views },
 ];
 
 export default function Example() {
@@ -26,13 +26,12 @@ export default function Example() {
       <DrilldownModal
         open={open} onClose={() => setOpen(false)}
         title="Kênh theo doanh thu" description="Số liệu trong 28 ngày qua" updatedAt="Dữ liệu cập nhật lần cuối vào lúc 09:00 31/12/2026"
-        toolbar={<DateRangePicker defaultValue={lastDays(28)} quickRanges />}
         list={{
           title: `Dự án (${projects.length})`,
           children: (
             <Table
               type="dashboard" rowKey="name" pagination={false} dataSource={projects} activeRowKey={project.name} onRowClick={setProject}
-              columns={[{ title: 'Dự án', dataIndex: 'name' }, { title: 'Doanh thu', key: 'revenue', width: 160, kind: 'number', render: (_, p) => money(Math.round(total(p.channels) / 300)) }]}
+              columns={[{ title: 'Dự án', dataIndex: 'name' }, { title: 'Doanh thu', key: 'revenue', width: 160, kind: 'number', render: (_, p) => money(Math.round(total(p.channels) / 300)), sorter: (a, b) => total(a.channels) - total(b.channels) }]}
             />
           ),
         }}
