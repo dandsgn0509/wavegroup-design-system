@@ -1,286 +1,192 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Download, Moon, MoreVertical, Music, Pencil, Plus, Sun, Trash2 } from 'lucide-react';
-import {
-  AddTag, Button, Checkbox, ConfirmModal, IconButton, Input, Modal, MultiSelect, Pagination, PasswordInput, SearchInput,
-  Select, Table, Tag, TAG_COLORS, TextArea, WgProvider,
-  colors, palette, scale, typography, type ButtonAppearance, type ButtonIntent, type ButtonSize, type ModalSize, type TableColumn, type TagColor, type WgMode,
-} from '../src';
+import { Drawer, type InputRef } from 'antd';
+import { ChevronLeft, ChevronRight, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Button, IconButton, Modal, plainText, SearchInput, Table, WgProvider, type WgMode } from '@wavegroup/design-system';
 import '../src/styles.css';
 import './preview.css';
+import { Code } from './code';
+import { GROUPS, PAGES, type Align, type Page, type Prop } from './pages';
+import { go, Link, Router, useRoute } from './router';
+import { Spec } from './spec';
 
 const I = { size: 16, strokeWidth: 1.5 };
-const APPEARANCES: ButtonAppearance[] = ['solid', 'soft', 'outline', 'ghost', 'link'];
-const INTENTS: ButtonIntent[] = ['brand', 'neutral', 'danger'];
-const SIZES: ButtonSize[] = ['large', 'medium', 'small'];
-const kebab = (s: string) => s.toLowerCase().replace(/[\s/]+/g, '-');
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const demos = import.meta.glob<{ default: ComponentType }>('./examples/*-*.tsx', { eager: true });
+const sources = import.meta.glob<string>('./examples/*.tsx', { eager: true, query: '?raw', import: 'default' });
 
-function Section({ id, title, note, children }: { id: string; title: string; note?: ReactNode; children: ReactNode }) {
+function Preview({ file, align = 'center' }: { file: string; align?: Align }) {
+  const Demo = demos[`./examples/${file}.tsx`].default;
+  const src = sources[`./examples/${file}.tsx`].trim();
   return (
-    <section id={id}>
-      <h2>{title}</h2>
-      {note && <p className="note">{note}</p>}
-      {children}
-    </section>
-  );
-}
-const Sub = ({ title, children }: { title: string; children: ReactNode }) => (
-  <div className="sub"><h3>{title}</h3>{children}</div>
-);
-const Field = ({ label, children }: { label: string; children: ReactNode }) => (
-  <label className="field"><span>{label}</span>{children}</label>
-);
-
-function Colors({ mode }: { mode: WgMode }) {
-  const groups: Record<string, string[]> = {};
-  for (const name of Object.keys(colors.light)) {
-    const [a, b] = name.split('/');
-    (groups[a === 'Data Visualization' || a === 'Overlay' ? a : `${a} / ${b}`] ??= []).push(name);
-  }
-  return (
-    <>
-      {Object.entries(groups).map(([g, names]) => (
-        <Sub key={g} title={g}>
-          <div className="swatches">
-            {names.map((n) => (
-              <div key={n} className="swatch">
-                <i style={{ background: `var(--wg-${kebab(n)})` }} />
-                <span>{n.split('/').slice(g.includes(' / ') ? 2 : 1).join(' / ')}</span>
-                <code>{colors[mode][n as keyof typeof colors.light]}</code>
-              </div>
-            ))}
-          </div>
-        </Sub>
-      ))}
-      <Sub title="Dải màu gốc">
-        <div className="palette">
-          {Object.entries(palette).map(([p, steps]) => (
-            <div key={p}><span>{p}</span>{Object.entries(steps).map(([s, v]) => <i key={s} title={`${p}/${s} ${v}`} style={{ background: v }} />)}</div>
-          ))}
-        </div>
-      </Sub>
-    </>
-  );
-}
-
-const GENRES = ['Eurodance', 'Deep House', 'Old Radio Swing', 'Cozy Night Radio', 'Neon Disco Club', 'Lofi', 'Nhạc phim', 'Đàn tranh'].map((x) => ({ value: x, label: x }));
-type Channel = { id: string; name: string; genre: string; owner: string; videos: number; views: number; status: string };
-const STATUS: Record<string, TagColor> = { 'Đang hoạt động': 'green', 'Tạm dừng': 'orange', 'Đã khóa': 'red' };
-const CHANNELS: Channel[] = ['Jazz Cafe', 'Lofi Night', 'Piano Sleep', 'Rain Sounds', 'Deep Italiano', 'Christmas Memory Lane', 'Vintage Café Jazz', 'Neon Disco Club', 'Acoustic Sáng Chủ Nhật', 'Bolero Đêm Khuya', 'Synthwave Drive', 'Guitar Bên Hồ', 'Violin Mùa Thu']
-  .map((name, i) => ({ id: `KENH-${String(i + 1).padStart(3, '0')}`, name, genre: GENRES[i % 8].label, owner: ['Nguyễn Văn An', 'Trần Thị Bình', 'Lê Minh Châu'][i % 3], videos: 24 + ((i * 37) % 90), views: 1284300 - i * 87420, status: Object.keys(STATUS)[i % 5 === 3 ? 1 : i % 7 === 5 ? 2 : 0] }));
-const num = (n: number) => n.toLocaleString('vi-VN');
-const COLS: TableColumn<Channel>[] = [
-  { title: 'Mã kênh', dataIndex: 'id', width: 160 },
-  { title: 'Tên kênh', dataIndex: 'name', sorter: (a, b) => a.name.localeCompare(b.name, 'vi') },
-  { title: 'Thể loại', dataIndex: 'genre', width: 160 },
-  { title: 'Số video', dataIndex: 'videos', width: 160, kind: 'number', sorter: (a, b) => a.videos - b.videos },
-  { title: 'Lượt xem', dataIndex: 'views', width: 160, kind: 'number', render: num, sorter: (a, b) => a.views - b.views },
-  { title: 'Trạng thái', dataIndex: 'status', width: 160, render: (s: string) => <Tag color={STATUS[s]}>{s}</Tag> },
-];
-
-function TableDemo() {
-  const [rows, setRows] = useState(CHANNELS);
-  const [keys, setKeys] = useState<React.Key[]>(['KENH-002']);
-  const [target, setTarget] = useState<Channel>();
-  const [asking, setAsking] = useState(false);
-  return (
-    <>
-      <Table<Channel>
-        rowKey="id"
-        scroll={{ x: 1000 }}
-        rowSelection={{ selectedRowKeys: keys, onChange: setKeys }}
-        dataSource={rows}
-        columns={[...COLS, { kind: 'action', title: '', render: (_, r) => <IconButton size="small" appearance="ghost" intent="danger" aria-label={`Xoá ${r.name}`} icon={<Trash2 {...I} />} onClick={() => { setTarget(r); setAsking(true); }} /> }]}
-      />
-      <ConfirmModal
-        open={asking}
-        intent="danger"
-        title={`Xoá kênh ${target?.name}?`}
-        description="Kênh và lịch sử đăng tải sẽ bị xoá, không lấy lại được."
-        onClose={() => setAsking(false)}
-        onConfirm={() => { setRows(rows.filter((r) => r !== target)); setKeys(keys.filter((k) => k !== target?.id)); setAsking(false); }}
-      />
-    </>
-  );
-}
-
-function ModalDemo() {
-  const [size, setSize] = useState<ModalSize>(640);
-  const [open, setOpen] = useState(false);
-  const [confirm, setConfirm] = useState(false);
-  return (
-    <div className="row wrap">
-      {([480, 640, 800, 960, 1200, 1440] as const).map((s) => <Button key={s} appearance="outline" intent="neutral" onClick={() => { setSize(s); setOpen(true); }}>{s}</Button>)}
-      <Button appearance="soft" onClick={() => setConfirm(true)}>Modal xác nhận</Button>
-      <Modal open={open} onClose={() => setOpen(false)} onConfirm={() => setOpen(false)} size={size} title="Tạo kênh" description="Kênh mới sẽ ở trạng thái Tạm dừng" confirmText="Tạo kênh">
-        <div className="form">
-          <Field label="Tên kênh"><Input placeholder="Nhập tên kênh" /></Field>
-          <Field label="Thể loại"><Select searchable options={GENRES} placeholder="Chọn thể loại" /></Field>
-          <Field label="Mô tả"><TextArea placeholder="Nhập mô tả kênh" showCount maxLength={200} /></Field>
-        </div>
-      </Modal>
-      <ConfirmModal open={confirm} onClose={() => setConfirm(false)} onConfirm={() => setConfirm(false)} title="Đăng 12 video lên kênh?" description="Video sẽ công khai ngay sau khi xác nhận." />
+    <div className="preview" data-example={file}>
+      <div className={`preview__stage preview__stage--${align}`}><Demo /></div>
+      <Code collapsible code={src.includes("'./data'") ? `${src}\n\n// data.tsx\n${sources['./examples/data.tsx'].trim()}` : src} />
     </div>
   );
 }
 
-function App() {
+const PROP_COLUMNS = [
+  { title: 'Tên', dataIndex: 0, width: 140, render: (s: string) => <code className="chip">{s}</code> },
+  { title: 'Kiểu', dataIndex: 1, width: 220, render: (s: string) => <code>{s}</code> },
+  { title: 'Mặc định', dataIndex: 2, width: 130, render: (s: string) => <code>{s}</code> },
+  { title: 'Mô tả', dataIndex: 3 },
+];
+
+const sectionsOf = (p: Page) => p.sections ?? [
+  ...(p.usage ? [{ id: 'cach-dung', title: 'Cách dùng' }] : []),
+  ...(p.examples ? [{ id: 'vi-du', title: 'Ví dụ' }, ...p.examples.map((e) => ({ id: e.id, title: e.title, sub: true }))] : []),
+  ...(p.props ? [{ id: 'thuoc-tinh', title: 'Thuộc tính' }] : []),
+];
+
+function PageView({ page }: { page: Page }) {
+  const at = PAGES.indexOf(page);
+  const prev = PAGES[at - 1];
+  const next = PAGES[at + 1];
+  return (
+    <article>
+      <div className="title">
+        <h1>{page.title}</h1>
+        <div>
+          {prev && <IconButton size="small" appearance="soft" intent="neutral" aria-label={`Trang trước: ${prev.title}`} icon={<ChevronLeft {...I} />} onClick={() => go(prev.slug)} />}
+          {next && <IconButton size="small" appearance="soft" intent="neutral" aria-label={`Trang sau: ${next.title}`} icon={<ChevronRight {...I} />} onClick={() => go(next.slug)} />}
+        </div>
+        <p>{page.desc}</p>
+      </div>
+      {page.demo && <Preview file={page.demo} align={page.align} />}
+      {page.usage && <><h2 id="cach-dung">Cách dùng</h2><Code code={page.usage} /></>}
+      {page.examples && <h2 id="vi-du">Ví dụ</h2>}
+      {page.examples?.map((e) => (
+        <section key={e.id}>
+          <h3 id={e.id}>{e.title}</h3>
+          {e.note && <p>{e.note}</p>}
+          <Preview file={e.file} align={e.align} />
+        </section>
+      ))}
+      {page.props && <h2 id="thuoc-tinh">Thuộc tính</h2>}
+      {page.props?.map((g) => (
+        <section key={g.name ?? 'props'} className="props">
+          {g.name && <h3>{g.name}</h3>}
+          {g.extends && <p>Nhận thêm mọi thuộc tính của {g.extends}.</p>}
+          <Table<Prop> type="dashboard" rowKey={(r) => r[0]} pagination={false} scroll={{ x: 680 }} dataSource={g.rows} columns={PROP_COLUMNS} />
+        </section>
+      ))}
+      {page.body}
+      <footer>
+        {prev && <Button appearance="soft" intent="neutral" icon={<ChevronLeft {...I} />} onClick={() => go(prev.slug)}>{prev.title}</Button>}
+        {next && <Button appearance="soft" intent="neutral" trailingIcon={<ChevronRight {...I} />} onClick={() => go(next.slug)}>{next.title}</Button>}
+      </footer>
+    </article>
+  );
+}
+
+const Nav = ({ slug, onPick }: { slug: string; onPick?: () => void }) => (
+  <nav aria-label="Danh mục">
+    {GROUPS.map((g) => (
+      <div key={g.title}>
+        <span>{g.title}</span>
+        {g.pages.map((p) => <Link key={p.slug} to={p.slug} onClick={onPick} aria-current={p.slug === slug ? 'page' : undefined}>{p.title}</Link>)}
+      </div>
+    ))}
+  </nav>
+);
+
+function Toc({ page }: { page: Page }) {
+  const items = useMemo(() => sectionsOf(page), [page]);
+  const [active, setActive] = useState('');
+  useEffect(() => {
+    const on = () => {
+      const bottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      const passed = items.filter((s) => (document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity) < 120);
+      setActive((bottom && scrollY > 0 ? items.at(-1) : passed.at(-1) ?? items[0])?.id ?? '');
+    };
+    on();
+    addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
+  }, [items]);
+  return (
+    <aside className="toc">
+      {items.length > 0 && <span>Trên trang này</span>}
+      {items.map((s) => (
+        <Link
+          key={s.id} to={`${page.slug}/${s.id}`} className={'sub' in s ? 'is-sub' : undefined} aria-current={s.id === active ? 'location' : undefined}
+          onClick={() => document.getElementById(s.id)?.scrollIntoView()}
+        >{s.title}</Link>
+      ))}
+    </aside>
+  );
+}
+
+function Finder({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [query, setQuery] = useState('');
+  const [at, setAt] = useState(0);
+  const input = useRef<InputRef>(null);
+  const q = plainText(query.trim());
+  const groups = GROUPS.map((g) => ({ ...g, pages: g.pages.filter((p) => plainText(`${p.title} ${p.desc}`).includes(q)) })).filter((g) => g.pages.length);
+  const flat = groups.flatMap((g) => g.pages);
+  useEffect(() => { if (open) { setQuery(''); setAt(0); setTimeout(() => input.current?.focus(), 50); } }, [open]);
+  const pick = (p?: Page) => { if (p) { go(p.slug); onClose(); } };
+  return (
+    <Modal open={open} onClose={onClose} title="Tìm trong tài liệu" size={480} footer={null}>
+      <SearchInput
+        ref={input} value={query} placeholder="Tìm component, token" aria-label="Tìm component, token"
+        onChange={(e) => { setQuery(e.target.value); setAt(0); }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') pick(flat[at]);
+          const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+          if (step && flat.length) { e.preventDefault(); setAt((at + step + flat.length) % flat.length); }
+        }}
+      />
+      <div className="finder">
+        {groups.map((g) => (
+          <div key={g.title}>
+            <span>{g.title}</span>
+            {g.pages.map((p) => (
+              <button
+                key={p.slug} type="button" className={flat[at] === p ? 'is-active' : undefined}
+                ref={(el) => { if (flat[at] === p) el?.scrollIntoView({ block: 'nearest' }); }}
+                onMouseMove={() => setAt(flat.indexOf(p))} onClick={() => pick(p)}
+              >{p.title}</button>
+            ))}
+          </div>
+        ))}
+        {!flat.length && <p>Không có kết quả cho “{query}”.</p>}
+      </div>
+    </Modal>
+  );
+}
+
+function Docs() {
+  const { slug } = useRoute();
+  const page = PAGES.find((p) => p.slug === slug) ?? PAGES[0];
   const [mode, setMode] = useState<WgMode>('light');
-  const [tags, setTags] = useState(['Lofi', 'Piano', 'Giáng sinh']);
+  const [menu, setMenu] = useState(false);
+  const [finding, setFinding] = useState(false);
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setFinding(true); } };
+    addEventListener('keydown', on);
+    return () => removeEventListener('keydown', on);
+  }, []);
+  const group = GROUPS.find((g) => g.pages.includes(page))!.title;
   return (
     <WgProvider mode={mode}>
       <header>
-        <strong>Design System Wavegroup</strong>
-        <nav>{[['mau', 'Màu'], ['chu', 'Chữ'], ['khoang-cach', 'Khoảng cách'], ['button', 'Button'], ['input', 'Input'], ['tag', 'Tag'], ['select', 'Select'], ['table', 'Table'], ['modal', 'Modal']].map(([h, t]) => <a key={h} href={`#${h}`}>{t}</a>)}</nav>
-        <Button appearance="outline" intent="neutral" icon={mode === 'light' ? <Moon {...I} /> : <Sun {...I} />} onClick={() => setMode(mode === 'light' ? 'dark' : 'light')}>
-          {mode === 'light' ? 'Xem nền tối' : 'Xem nền sáng'}
-        </Button>
+        <IconButton className="only-narrow" appearance="ghost" intent="neutral" aria-label="Mở danh mục" icon={<Menu {...I} />} onClick={() => setMenu(true)} />
+        <Link to="gioi-thieu" className="brand">Design System Wavegroup</Link>
+        <div className="tabs">
+          {GROUPS.map((g) => <Link key={g.title} to={g.pages[0].slug} aria-current={g.title === group ? 'true' : undefined}>{g.title}</Link>)}
+        </div>
+        <button type="button" className="find" onClick={() => setFinding(true)}><Search {...I} /><span>Tìm trong tài liệu</span><kbd>Ctrl K</kbd></button>
+        <IconButton appearance="ghost" intent="neutral" aria-label={mode === 'light' ? 'Chuyển sang nền tối' : 'Chuyển sang nền sáng'} icon={mode === 'light' ? <Moon {...I} /> : <Sun {...I} />} onClick={() => setMode(mode === 'light' ? 'dark' : 'light')} />
       </header>
-      <main>
-        <Section id="button" title="Button" note="Rê chuột hoặc bấm để xem trạng thái hover và active.">
-          {INTENTS.map((intent) => (
-            <Sub key={intent} title={cap(intent)}>
-              <div className="grid-btn">
-                {APPEARANCES.map((a) => (
-                  <div key={a} className="row">
-                    <span className="name">{cap(a)}</span>
-                    {SIZES.map((s) => <Button key={s} appearance={a} intent={intent} size={s}>Tạo kênh</Button>)}
-                    <Button appearance={a} intent={intent} icon={<Plus {...I} />}>Thêm bản nhạc</Button>
-                    <Button appearance={a} intent={intent} disabled>Đã khóa</Button>
-                  </div>
-                ))}
-              </div>
-            </Sub>
-          ))}
-          <Sub title="Icon Button">
-            <div className="row">
-              <IconButton aria-label="Tải xuống" icon={<Download {...I} />} />
-              <IconButton aria-label="Sửa" appearance="soft" icon={<Pencil {...I} />} />
-              <IconButton aria-label="Thêm thao tác" appearance="outline" intent="neutral" icon={<MoreVertical {...I} />} />
-              <IconButton aria-label="Xóa" appearance="ghost" intent="danger" icon={<Trash2 {...I} />} />
-              <IconButton aria-label="Xóa" appearance="outline" intent="danger" disabled icon={<Trash2 {...I} />} />
-            </div>
-          </Sub>
-        </Section>
-
-        <Section id="input" title="Input" note="Bấm vào ô để xem viền khi đang nhập.">
-          <div className="fields">
-            <Field label="Tên kênh"><Input placeholder="Nhập tên kênh" /></Field>
-            <Field label="Đã nhập"><Input defaultValue="Deep Italiano" /></Field>
-            <Field label="Lỗi"><Input status="error" defaultValue="Deep Italiano" /></Field>
-            <Field label="Bị khóa"><Input disabled defaultValue="Deep Italiano" /></Field>
-            <Field label="Tìm kiếm"><SearchInput placeholder="Tìm bản nhạc" /></Field>
-            <Field label="Tìm kiếm, đã nhập"><SearchInput defaultValue="Lofi đêm mưa" /></Field>
-            <Field label="Mật khẩu"><PasswordInput defaultValue="nhacdemo" autoComplete="off" /></Field>
-            <Field label="Mô tả"><TextArea placeholder="Nhập mô tả bản nhạc" showCount maxLength={200} /></Field>
-            <Field label="Mô tả, lỗi"><TextArea status="error" defaultValue="Nhạc piano nhẹ" showCount maxLength={200} /></Field>
-          </div>
-        </Section>
-
-        <Section id="tag" title="Tag">
-          <Sub title="18 màu">
-            <div className="row wrap">{TAG_COLORS.map((c) => <Tag key={c} color={c} icon={<Music {...I} />}>{cap(c)}</Tag>)}</div>
-          </Sub>
-          <Sub title="Có nút bỏ và thêm tag">
-            <div className="row wrap">
-              {tags.map((t) => <Tag key={t} color="blue" closable onClose={() => setTags(tags.filter((x) => x !== t))}>{t}</Tag>)}
-              <AddTag onClick={() => setTags([...tags, `Tag ${Date.now() % 1000}`])} />
-            </div>
-          </Sub>
-          <Sub title="Cỡ Input 24px, dùng trong ô chọn nhiều và bộ lọc">
-            <div className="row"><Tag size="input" closable>Christmas Memory Lane</Tag><Tag size="input">Lofi</Tag></div>
-          </Sub>
-        </Section>
-
-        <Section id="select" title="Select" note="Gõ không dấu vẫn tìm được, ví dụ “nhac” ra “Nhạc phim”.">
-          <div className="fields">
-            <Field label="Chọn một"><Select options={GENRES} placeholder="Chọn thể loại" /></Field>
-            <Field label="Chọn một, có tìm kiếm"><Select searchable options={GENRES} defaultValue="Deep House" /></Field>
-            <Field label="Lỗi"><Select status="error" options={GENRES} placeholder="Chọn thể loại" /></Field>
-            <Field label="Chọn nhiều"><MultiSelect searchable options={GENRES} defaultValue={['Lofi', 'Đàn tranh']} /></Field>
-            <Field label="Chọn nhiều, gộp phần thừa"><MultiSelect searchable maxTagCount="responsive" options={GENRES} defaultValue={GENRES.slice(0, 5).map((g) => g.value)} /></Field>
-            <Field label="Bị khóa"><Select disabled options={GENRES} defaultValue="Lofi" /></Field>
-          </div>
-        </Section>
-
-        <Section id="table" title="Table">
-          <Sub title="Default, dùng cho danh sách"><TableDemo /></Sub>
-          <Sub title="Dashboard, dùng trong dashboard và modal">
-            <Table<Channel> type="dashboard" rowKey="id" pagination={false} scroll={{ x: 800 }} dataSource={CHANNELS.slice(0, 5)} columns={COLS.slice(1, 5)} />
-          </Sub>
-          <Sub title="Checkbox">
-            <div className="row wrap"><Checkbox>Chưa chọn</Checkbox><Checkbox defaultChecked>Đã chọn</Checkbox><Checkbox indeterminate>Chọn một phần</Checkbox><Checkbox disabled>Bị khóa</Checkbox><Checkbox disabled checked>Đã chọn, bị khóa</Checkbox></div>
-          </Sub>
-        </Section>
-
-        <Section id="modal" title="Modal" note="Bấm một cỡ để mở."><ModalDemo /></Section>
-
-        <Section id="mau" title="Màu"><Colors mode={mode} /></Section>
-
-        <Section id="chu" title="Chữ">
-          {Object.entries(typography).map(([n, [f, w, s, l]]) => (
-            <div key={n} className="type"><code>{n}<br />{f} {w} · {s}/{l}</code><span style={{ font: `var(--wg-font-${kebab(n)})` }}>Giai điệu mùa đông</span></div>
-          ))}
-        </Section>
-
-        <Section id="khoang-cach" title="Khoảng cách, bo góc">
-          <Sub title="Spacing">{Object.entries(scale.Spacing).map(([k, v]) => <div key={k} className="space"><code>{k} · {v}</code><i style={{ width: v }} /></div>)}</Sub>
-          <Sub title="Radius"><div className="row wrap">{Object.entries(scale.Radius).map(([k, v]) => <div key={k} className="radius"><i style={{ borderRadius: v }} /><code>{k} · {v}</code></div>)}</div></Sub>
-        </Section>
-      </main>
+      <div className="layout">
+        <aside className="side"><Nav slug={page.slug} /></aside>
+        <main><PageView key={page.slug} page={page} /></main>
+        <Toc key={page.slug} page={page} />
+      </div>
+      <Drawer open={menu} onClose={() => setMenu(false)} placement="left" width={280} title="Danh mục" closeIcon={<X {...I} />}><Nav slug={page.slug} onPick={() => setMenu(false)} /></Drawer>
+      <Finder open={finding} onClose={() => setFinding(false)} />
     </WgProvider>
   );
 }
 
-// ?spec: chỉ dựng các biến thể cần đo, dùng cho tests/figma-spec.mjs
-function Spec() {
-  const mode = (new URLSearchParams(location.search).get('mode') as WgMode) ?? 'light';
-  return (
-    <WgProvider mode={mode}>
-      <div style={{ padding: 24, display: 'flex', flexWrap: 'wrap', gap: 16 }}>
-        {APPEARANCES.flatMap((a) => INTENTS.flatMap((i) => SIZES.flatMap((s) => [false, true].map((d) => (
-          <Button key={a + i + s + d} data-k={`button|${a}|${i}|${s}|${d ? 'disabled' : 'on'}`} appearance={a} intent={i} size={s} disabled={d}>Button</Button>
-        )))))}
-        {(['solid', 'soft', 'outline', 'ghost'] as const).flatMap((a) => INTENTS.flatMap((i) => SIZES.flatMap((s) => [false, true].map((d) => (
-          <IconButton key={a + i + s + d} aria-label="x" data-k={`icon|${a}|${i}|${s}|${d ? 'disabled' : 'on'}`} appearance={a} intent={i} size={s} disabled={d} icon={<Plus {...I} />} />
-        )))))}
-        {TAG_COLORS.map((c) => <Tag key={c} data-k={`tag|${c}`} color={c} icon={<Music {...I} />} closable>Tag</Tag>)}
-        <Tag data-k="tag|input" size="input" icon={<Music {...I} />} closable>Tag</Tag>
-        <AddTag data-k="addtag">Add tag</AddTag>
-      </div>
-      <div style={{ padding: 24, width: 300, display: 'grid', gap: 16 }}>
-        {(['on', 'error', 'disabled'] as const).flatMap((st) => ['', 'Input text'].map((v) => {
-          const p = { placeholder: 'Input text', defaultValue: v, disabled: st === 'disabled', status: st === 'error' ? ('error' as const) : undefined };
-          const k = `${st}|${v ? 'filled' : 'empty'}`;
-          return [
-            <Input key={'i' + k} data-k={`input|${k}`} {...p} />,
-            <SearchInput key={'s' + k} data-k={`search|${k}`} {...p} />,
-            <PasswordInput key={'p' + k} data-k={`password|${k}`} {...p} />,
-            <TextArea key={'t' + k} data-k={`textarea|${k}`} {...p} showCount maxLength={200} />,
-            <div key={'se' + k} data-k={`select|${k}`}><Select options={[{ value: 'a', label: 'Select option' }]} placeholder="Select option" defaultValue={v ? 'a' : undefined} disabled={p.disabled} status={p.status} /></div>,
-            <div key={'ms' + k} data-k={`multi|${k}`}><MultiSelect options={[{ value: 'a', label: 'Design' }, { value: 'b', label: 'Product' }]} placeholder="Select options" defaultValue={v ? ['a', 'b'] : []} disabled={p.disabled} status={p.status} /></div>,
-          ];
-        }))}
-      </div>
-      <div style={{ width: 1200 }}>
-        {(['default', 'dashboard'] as const).map((t) => (
-          <div key={t} data-k={`table|${t}`}>
-            <Table<Channel> type={t} rowKey="id" rowSelection={t === 'default' ? { defaultSelectedRowKeys: ['KENH-002'] } : undefined} dataSource={CHANNELS} columns={[...COLS, { kind: 'action', title: '', render: () => <MoreVertical {...I} /> }]} pagination={t === 'default' ? {} : false} />
-          </div>
-        ))}
-        {[1, 2, 3].map((n) => <div key={n} data-k={`page|${n}`}><Pagination current={n} pageSize={10} total={30} selectedCount={0} onChange={() => {}} /></div>)}
-        <Checkbox>x</Checkbox>
-      </div>
-      <SpecModal />
-    </WgProvider>
-  );
-}
-function SpecModal() {
-  const q = new URLSearchParams(location.search).get('modal');
-  if (!q) return null;
-  const p = { open: true, onClose: () => {}, title: 'Tiêu đề', description: 'Mô tả ngắn' };
-  return q === 'default' || q === 'danger' ? <ConfirmModal {...p} intent={q} /> : <Modal {...p} size={Number(q) as ModalSize}><div style={{ height: 100 }} /></Modal>;
-}
-
-createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('spec') ? <Spec /> : <App />);
+createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('spec') ? <Spec /> : <Router><Docs /></Router>);

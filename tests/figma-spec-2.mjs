@@ -80,33 +80,47 @@ for (const q of ['480', '640', '800', '960', '1200', '1440', 'default', 'danger'
 }
 
 // Tương tác trên trang xem mẫu
-await open('');
-const S = page.locator('#select .wg-select');
-await S.nth(1).click(); const pop = page.locator('.wg-select-popup:visible'); await pop.waitFor(); await page.waitForTimeout(150);
-const pg = await read(pop), sg = await read(S.nth(1)), it = await read(pop.locator('.ant-select-item').first());
+const ex = (f) => page.locator(`[data-example="${f}"] .preview__stage`);
+await open('#/select/tim-kiem');
+const S = ex('select-search').locator('.wg-select');
+await S.click(); const pop = page.locator('.wg-select-popup:visible'); await pop.waitFor(); await page.waitForTimeout(150);
+const pg = await read(pop), sg = await read(S), it = await read(pop.locator('.ant-select-item').first());
 eq('danh sách khung', `${pg.r} ${pg.bg} ${pg.bd}`, '6px ffffff cad5e2'); near('danh sách cách ô', pg.y - sg.bottom, 4); eq('danh sách dòng', it.h, 34); near('danh sách lề', it.x - pg.x, 4);
 eq('dòng đã chọn có dấu', await pop.locator('.ant-select-item-option-selected svg').count(), 1);
 await page.keyboard.type('nhac'); eq('tìm không dấu', (await pop.locator('.ant-select-item-option-content').allTextContents()).join(), 'Nhạc phim');
-await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); eq('chọn bằng Enter', await S.nth(1).locator('.ant-select-selection-item').textContent(), 'Nhạc phim');
-await S.nth(3).locator('.ant-tag-close-icon').first().click(); eq('bỏ một tag', await S.nth(3).locator('.wg-tag').count(), 1);
-const T = page.locator('#table .wg-table--default');
+await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); eq('chọn bằng Enter', await S.locator('.ant-select-selection-item').textContent(), 'Nhạc phim');
+await open('#/multi-select');
+const M = ex('multi-select-demo'); await M.locator('.ant-tag-close-icon').first().click(); eq('bỏ một tag', await M.locator('.wg-tag').count(), 1);
+await open('#/table');
+const T = ex('table-actions');
 eq('trang 1 có 10 dòng', await T.locator('tr.ant-table-row').count(), 10);
 await T.getByLabel('Trang sau').click(); eq('trang 2 có 3 dòng', await T.locator('tr.ant-table-row').count(), 3); eq('chữ trang', await T.getByText('Trang 2 trên 2').count(), 1);
-await T.locator('thead th', { hasText: 'Lượt xem' }).click(); eq('sắp xếp trên toàn bộ', await T.locator('tr.ant-table-row').count() > 0, true);
-await T.getByLabel('Trang đầu').click(); eq('ít lượt xem nhất đứng đầu', (await T.locator('tr.ant-table-row').first().textContent()).includes('Violin Mùa Thu'), true);
+await T.locator('thead th', { hasText: 'Lượt xem' }).click(); await T.getByLabel('Trang đầu').click();
+eq('ít lượt xem nhất đứng đầu', (await T.locator('tr.ant-table-row').first().textContent()).includes('Violin Mùa Thu'), true);
 await T.getByLabel('Xoá Violin Mùa Thu').click(); await page.getByRole('dialog').getByRole('button', { name: 'Xoá' }).click(); await page.waitForTimeout(200);
 eq('xoá xong còn 12', await T.getByText('1 trên 12 dòng đã chọn.').count(), 1);
+await open('#/text-area'); await page.locator('textarea').first().focus(); eq('viền focus ô nhiều dòng', (await read(page.locator('.wg-textarea'))).bd, '155dfc');
 
-eq('viền focus ô nhiều dòng', (await (async () => { await page.locator('textarea').first().focus(); return read(page.locator('.wg-textarea:focus-within, textarea:focus')); })()).bd, '155dfc');
+// Đổi hash xong một nhịp thì trang mới dựng lại
+const title = async (t) => { await page.waitForFunction((x) => document.querySelector('h1')?.textContent === x, t, { timeout: 2000 }).catch(() => {}); return page.locator('h1').textContent(); };
 
-if (process.env.SHOTS) {
-  for (const id of ['select', 'table']) await page.locator('#' + id).screenshot({ path: `${process.env.SHOTS}/${id}.png` });
-  await page.evaluate(() => document.querySelector('#select').scrollIntoView()); await S.nth(4).click({ position: { x: 300, y: 16 } }); await page.waitForTimeout(200); await page.screenshot({ path: process.env.SHOTS + '/popup.png' }); await page.keyboard.press('Escape');
-  await page.locator('header button').click(); await page.locator('#modal button', { hasText: '640' }).click(); await page.waitForTimeout(300); await page.screenshot({ path: process.env.SHOTS + '/modal-dark.png' }); await page.keyboard.press('Escape');
-  await page.locator('#table').screenshot({ path: process.env.SHOTS + '/table-dark.png' });
-  await page.setViewportSize({ width: 390, height: 800 }); eq('390px không tràn ngang', await page.evaluate(() => document.documentElement.scrollWidth), 390);
-  await page.locator('#modal button', { hasText: '960' }).click(); await page.waitForTimeout(300); await page.screenshot({ path: process.env.SHOTS + '/modal-390.png' });
+// Khung trang: tìm, menu, và mọi trang không tràn ngang
+await page.keyboard.press('Control+k'); await page.getByRole('dialog').waitFor(); await page.waitForTimeout(150); await page.keyboard.type('bang du lieu'); await page.keyboard.press('Enter');
+eq('tìm ra trang Table', await title('Table'), 'Table');
+const slugs = await page.locator('.side nav a').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
+const shots = process.env.SHOTS, shot = (n) => shots && page.screenshot({ path: `${shots}/${n}.png` });
+for (const w of [1440, 390]) {
+  await page.setViewportSize({ width: w, height: 900 });
+  for (const h of slugs) {
+    await page.evaluate((x) => { location.hash = x; }, h); await page.waitForFunction((x) => document.querySelector(`.side a[href="${x}"][aria-current]`), h);
+    eq(`${h} ở ${w}px không tràn ngang`, await page.evaluate(() => document.documentElement.scrollWidth), w);
+    if (['#/gioi-thieu', '#/button', '#/table', '#/mau', '#/input'].includes(h)) await shot(`${w}-${h.slice(2)}`);
+  }
 }
+await page.getByLabel('Mở danh mục').click(); await page.waitForTimeout(400); await shot('390-menu'); await page.locator('.ant-drawer nav a', { hasText: 'Modal' }).click(); eq('menu hẹp mở trang', await title('Modal'), 'Modal');
+await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(400); await page.getByLabel('Chuyển sang nền tối').click(); await page.waitForTimeout(200); await shot('dark-modal');
+await page.locator('.toc a', { hasText: 'Thuộc tính' }).click(); await page.waitForTimeout(200); eq('mục lục cuộn tới nơi', await page.evaluate(() => scrollY > 300), true); await shot('dark-props');
+
 await browser.close(); await server.close();
 errors.forEach((e) => bad.push('Lỗi console: ' + e.slice(0, 300)));
 console.log(`${ok} khớp, ${bad.length} lệch`); if (bad.length) { console.log(bad.slice(0, 60).join('\n')); process.exitCode = 1; }

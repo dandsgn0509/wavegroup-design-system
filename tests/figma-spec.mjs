@@ -66,12 +66,5 @@ await open('light');
 const ti = await read(page.locator('[data-k="tag|input"]')); eq('tag input cao', ti.h, 24); near('tag input rộng', ti.w, 79);
 const at = await read(page.locator('[data-k="addtag"]')); eq('add tag cao', at.h, 28); near('add tag rộng', at.w, 85); eq('add tag màu', `${at.bg} ${at.bd} ${at.tx}`, '- e2e8f0 45556c');
 
-if (process.env.SHOTS) {
-  await page.goto('http://127.0.0.1:4179/'); await page.waitForSelector('header');
-  await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: process.env.SHOTS + '/light.png', fullPage: true });
-  await page.getByText('Xem nền tối').click(); await page.mouse.move(0, 0); await page.waitForTimeout(300);
-  await page.screenshot({ path: process.env.SHOTS + '/dark.png' });
-}
 await browser.close(); await server.close();
 console.log(`${ok} khớp, ${bad.length} lệch`); if (bad.length) { console.log(bad.slice(0, 40).join('\n')); process.exitCode = 1; }

@@ -9,4 +9,5 @@
 - Danh sách chọn dài thì bật `searchable`.
 - Dữ liệu mẫu theo chủ đề âm nhạc. Chữ trên giao diện bằng tiếng Việt.
 - Hạn chế viền lồng viền: tách khối bằng một đường kẻ. Riêng dashboard dùng card bo góc.
+- Thêm hoặc đổi component thì cập nhật trang của nó trong `preview/pages.tsx` và `preview/examples/`.
 - Xong việc thì chạy `npm test`.

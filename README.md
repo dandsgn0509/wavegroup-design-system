@@ -15,7 +15,7 @@ Token và component trên **Ant Design 5**, lấy từ file Figma "Design System
 ## Chạy
 ```bash
 npm install
-npm run dev     # trang xem mẫu
+npm run dev     # trang tài liệu, bố cục như shadcn/ui
 npm test        # đo component trong Chrome, so với thông số Figma
 ```
 
@@ -52,6 +52,9 @@ Gói xuất thẳng mã TypeScript, ứng dụng cần công cụ build đọc �
 1. Sửa file trong `tokens/`.
 2. Chạy `npm run tokens`. `src/tokens/*` là file tự sinh, không sửa tay.
 3. Đổi thông số component thì sửa cả `tests/figma-spec.json` hoặc `tests/figma-spec-2.mjs`.
+
+## Trang tài liệu
+Nằm trong `preview/`. Thêm component thì khai báo trang trong `preview/pages.tsx`, mỗi ví dụ là một file trong `preview/examples/`. Code hiện trên trang lấy thẳng từ file đó nên luôn khớp với phần xem trước.
 
 ## Khác Figma
 - **Focus**: component Figma chưa vẽ trạng thái này. Đạt duyệt 31/12: ô nhập dùng viền `Border/Brand/Default`, nút dùng viền ngoài 2px khi dùng bàn phím.
