@@ -34,8 +34,7 @@ code { font: var(--wg-font-code-medium); }
 .toc .is-sub { padding-left: var(--wg-spacing-large); }
 
 .layout > main { min-width: 0; padding: var(--wg-spacing-2x-large) var(--wg-spacing-2x-large) 64px; }
-.doc { max-width: 768px; margin: 0 auto; }
-.doc--roomy { max-width: 1202px; }
+.doc { max-width: 1202px; }
 .title { display: grid; grid-template-columns: 1fr auto; gap: var(--wg-spacing-small); margin-bottom: var(--wg-spacing-2x-large); }
 .title > div { display: flex; align-items: center; gap: var(--wg-spacing-small); }
 .title p { grid-column: 1 / -1; margin: 0; font: var(--wg-font-body-large); color: var(--wg-text-neutral-secondary); }

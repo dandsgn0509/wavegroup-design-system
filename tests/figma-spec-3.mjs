@@ -171,6 +171,13 @@ await on('layout', async () => {
   }
 });
 
+// Mọi trang tài liệu cùng lề trái và cùng bề rộng (Giới thiệu là trang bìa, chỉ cùng lề trái)
+await page.setViewportSize({ width: 1534, height: 800 }); const frames = {};
+for (const href of await page.locator('.side nav a').evaluateAll((a) => a.map((x) => x.getAttribute('href')))) {
+  await page.evaluate((h) => { location.hash = h; }, href); await wait(60); const d = await read(page.locator('.doc')); (frames[href === '#/gioi-thieu' ? d.x : `${d.x} ${d.w}`] ??= []).push(href);
+}
+eq('khung các trang', Object.keys(frames).join(' | '), '272 | 272 1006');
+
 await browser.close(); await server.close();
 errors.forEach((e) => bad.push('Lỗi console: ' + e.slice(0, 300)));
 console.log(`${ok} khớp, ${bad.length} lệch`); if (bad.length) { console.log(bad.slice(0, 60).join('\n')); process.exitCode = 1; }

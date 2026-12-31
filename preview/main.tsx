@@ -60,7 +60,7 @@ function PageView({ page }: { page: Page }) {
   const prev = PAGES[at - 1];
   const next = PAGES[at + 1];
   return (
-    <article className={page.align === 'full' || page.align === 'screen' ? 'doc doc--roomy' : 'doc'}>
+    <article className="doc">
       {!page.wide && <div className="title">
         <h1>{page.title}</h1>
         <div>
