@@ -5,8 +5,8 @@ import { LAYOUT, MORE } from './pages-more';
 import { Overview } from './overview';
 
 export type Example = { id: string; title: string; note?: string; file: string; align?: Align };
-/** center: giữa khung · field: cột rộng 320 · block: rộng hết khung, có lề · full: tràn khung, dùng cho bảng */
-export type Align = 'center' | 'field' | 'block' | 'full';
+/** center: giữa khung · field: cột rộng 320 · block: rộng hết khung, có lề · full: tràn khung, dùng cho bảng · screen: cả màn hình rộng 1200, tự thu nhỏ cho vừa khung */
+export type Align = 'center' | 'field' | 'block' | 'full' | 'screen';
 export type Prop = [name: string, type: string, fallback: string, note: string];
 export type Page = {
   slug: string;

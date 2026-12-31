@@ -278,7 +278,7 @@ export const MORE: Page[] = [
 ];
 
 export const LAYOUT: Page = {
-  slug: 'layout', title: 'Layout', desc: 'Khung màn hình chung cho mọi trang: thanh đầu, menu trái, thanh công cụ và vùng nội dung.', demo: 'layout-demo', align: 'full',
+  slug: 'layout', title: 'Layout', desc: 'Khung màn hình chung cho mọi trang: thanh đầu, menu trái, thanh công cụ và vùng nội dung.', demo: 'layout-demo', align: 'screen',
   usage: use('AppShell, Toolbar', "<AppShell\n  user={user}\n  menu={{ items: menu, selectedKey: key, onSelect: open }}\n  toolbar={<Toolbar breadcrumb={[{ label: 'Danh sách kênh' }]} />}\n>\n  …\n</AppShell>"),
   props: [
     { name: 'AppShell', rows: [['user', 'SidebarUser', '-', 'Tài khoản ở góc trên.'], ['actions', 'ReactNode', '-', 'Nút icon ở góc phải, ví dụ thông báo.'], ['menu', 'SidebarProps', '-', 'Menu trái, xem Sidebar.'], ['toolbar', 'ReactNode', '-', 'Thanh công cụ.'], ['children', 'ReactNode', '-', 'Nội dung màn, tự cuộn.']] },

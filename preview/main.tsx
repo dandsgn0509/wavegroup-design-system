@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Drawer, type InputRef } from 'antd';
 import { ChevronLeft, ChevronRight, Menu, Moon, Search, Sun, X } from 'lucide-react';
@@ -17,12 +17,26 @@ const sources = import.meta.glob<string>('./examples/*.tsx', { eager: true, quer
 /** Ghép thêm các file mẫu mà ví dụ dùng chung, vd data.tsx */
 const withParts = (src: string) => [src, ...[...src.matchAll(/from '\.\/([\w-]+)'/g)].map(([, name]) => `// ${name}.tsx\n${sources[`./examples/${name}.tsx`].trim()}`)].join('\n\n');
 
+/** Màn hình rộng tối thiểu 1200, khung hẹp hơn thì thu nhỏ để luôn thấy trọn */
+function Screen({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState(1);
+  useLayoutEffect(() => {
+    const fit = () => setZoom(Math.min(1, box.current!.clientWidth / 1200));
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(box.current!);
+    return () => watch.disconnect();
+  }, []);
+  return <div ref={box}><div style={{ zoom }}>{children}</div></div>;
+}
+
 function Preview({ file, align = 'center' }: { file: string; align?: Align }) {
   const Demo = demos[`./examples/${file}.tsx`].default;
   const src = sources[`./examples/${file}.tsx`].trim();
   return (
     <div className="preview" data-example={file}>
-      <div className={`preview__stage preview__stage--${align}`}><Demo /></div>
+      <div className={`preview__stage preview__stage--${align}`}>{align === 'screen' ? <Screen><Demo /></Screen> : <Demo />}</div>
       <Code collapsible code={withParts(src)} />
     </div>
   );
@@ -46,7 +60,7 @@ function PageView({ page }: { page: Page }) {
   const prev = PAGES[at - 1];
   const next = PAGES[at + 1];
   return (
-    <article className="doc">
+    <article className={page.align === 'full' || page.align === 'screen' ? 'doc doc--roomy' : 'doc'}>
       {!page.wide && <div className="title">
         <h1>{page.title}</h1>
         <div>

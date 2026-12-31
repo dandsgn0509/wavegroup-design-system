@@ -156,7 +156,13 @@ await on('chart', async () => {
   eq('cột hai phía có bề rộng', (await read(ex('chart-diverging').locator('.is-left i'))).w > 100, true);
 });
 await on('icon', async () => { await page.getByLabel('Tìm icon').fill('list music'); eq('tìm icon', await page.locator('.icons button').first().getAttribute('title'), 'ListMusic'); });
-await on('layout', async () => { const c = ex('layout-demo'); near('thanh công cụ cao', (await read(c.locator('.wg-toolbar'))).h, 48); await c.evaluate((e) => { e.firstElementChild.scrollLeft = 999; }); await shot('layout'); });
+await on('layout', async () => {
+  const c = ex('layout-demo');
+  for (const w of [1920, 1440, 390]) {
+    await page.setViewportSize({ width: w, height: 1000 }); await wait(200); const box = await read(c), row = await read(c.locator('.wg-toolbar').getByRole('button', { name: 'Tạo kênh' })), tag = await read(c.locator('tr.ant-table-row .wg-tag'));
+    eq(`màn mẫu thấy trọn ở ${w}`, row.right <= box.right && tag.right <= box.right, true); if (w === 1920) near('thanh công cụ cao', (await read(c.locator('.wg-toolbar'))).h, 48); await shot(`layout-${w}`);
+  }
+});
 
 await browser.close(); await server.close();
 errors.forEach((e) => bad.push('Lỗi console: ' + e.slice(0, 300)));
